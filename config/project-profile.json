@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": "universal-ai-development",
+  "profiles": [
+    "python",
+    "typescript",
+    "docker",
+    "n8n",
+    "supabase"
+  ],
+  "localization": {
+    "enabled": true,
+    "default": "en",
+    "supported": [
+      "en",
+      "de",
+      "fr",
+      "fi",
+      "ru",
+      "ka"
+    ],
+    "policyFile": "config/i18n-policy.json"
+  },
+  "quality": {
+    "pre_commit": true,
+    "tests_required": true,
+    "security_checks": true
+  }
+}

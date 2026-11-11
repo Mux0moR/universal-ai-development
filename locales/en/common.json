@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Universal AI Development Framework",
+    "description": "Standardized AI agent coding workflows and quality gates"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "loading": "Loading...",
+    "language": "Language"
+  },
+  "errors": {
+    "notFound": "Resource not found",
+    "unauthorized": "Unauthorized access",
+    "serverError": "Internal server error"
+  }
+}

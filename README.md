@@ -1,0 +1,185 @@
+# Universal AI Development Framework
+
+> **One Codebase · One Technical Language · Six Interface Languages · Automated Quality Control**
+> Unified engineering standard and quality gates for **Gemini CLI** and **Google Antigravity**.
+
+---
+
+## 1. Overview & Core Philosophy
+
+The fundamental principle of this framework:
+> **An autonomous AI agent can independently write, modify, and refactor code, but cannot silently bypass or weaken quality, security, and localization standards.**
+
+The framework operates through **Three Concentric Levels of Control**:
+
+```
++-------------------------------------------------------------------------+
+| Level 1: AI Agent Rules                                                 |
+| GEMINI.md · .agents/rules/* · standards/* · config/project-profile.json  |
++-------------------------------------------------------------------------+
+                                    │
+                                    ▼
++-------------------------------------------------------------------------+
+| Level 2: Automated Code Validation                                      |
+| scripts/validate_i18n.py · scripts/security_check.py                    |
+| scripts/validate_n8n.py  · scripts/validate_project.py                  |
++-------------------------------------------------------------------------+
+                                    │
+                                    ▼
++-------------------------------------------------------------------------+
+| Level 3: Git & CI Protection                                            |
+| Local Git Pre-Commit Hooks · Remote GitHub Actions (Quality/Security/CI)|
++-------------------------------------------------------------------------+
+```
+
+---
+
+## 2. Supported Technology Profiles
+
+Governed dynamically by `config/project-profile.json`:
+
+### Profile A: Full Stack Development
+- **Backend**: Python 3.12+, FastAPI, Pydantic v2, Ruff, Mypy strict, Pytest.
+- **Frontend**: TypeScript, React, Vite, ESLint, Prettier.
+- **Localization**: Centralized i18n dictionary system with 6 supported languages.
+
+### Profile B: Automation & AI Infrastructure
+- **Containers**: Docker, Docker Compose, unprivileged users, minimal base images, Hadolint.
+- **Automation**: n8n workflows with credential isolation and English node naming.
+- **Database**: Supabase, PostgreSQL, numbered migrations, mandatory Row Level Security (RLS).
+- **AI Integrations**: Google GenAI SDK (`gemini-3.8-flash`, `gemini-4-argon`), MCP tools.
+
+---
+
+## 3. Multilingual Policy (6 Locales)
+
+All user-facing text is localized across 6 mandatory locales. English is the default:
+
+| Language | Directory / BCP 47 Code | UI Display Code | Default |
+| :--- | :--- | :--- | :--- |
+| **English** | `en` | `EN` | **YES** |
+| **German** | `de` | `DE` | NO |
+| **French** | `fr` | `FR` | NO |
+| **Finnish** | `fi` | `FI` | NO |
+| **Russian** | `ru` | `RU` | NO |
+| **Georgian** | `ka` | `GE` | NO |
+
+> **Note on Georgian**: In technical directory paths and JSON configurations, the standard code `ka` (locale `ka-GE`) is used. For user interfaces, the display tag `GE` is utilized.
+
+---
+
+## 4. Repository Structure
+
+```
+universal-ai-development/
+│
+├── GEMINI.md                    # Master AI standard (Gemini CLI & Antigravity)
+├── README.md                    # Framework documentation
+├── CONTRIBUTING.md              # Contribution guidelines
+├── .pre-commit-config.yaml      # Git pre-commit configuration
+│
+├── .agents/
+│   └── rules/
+│       ├── development.md       # Antigravity development lifecycle rule
+│       ├── security.md          # Zero-Trust & DevSecOps rule
+│       └── localization.md      # Multilingual parity rule
+│
+├── .gemini/
+│   └── settings.json            # Gemini CLI settings
+│
+├── standards/
+│   ├── GLOBAL.md                # Core philosophy & Definition of Done
+│   ├── PYTHON.md                # Python, FastAPI, Ruff, Mypy standards
+│   ├── TYPESCRIPT.md            # TypeScript, React, ESLint standards
+│   ├── DOCKER.md                # Docker, Compose & Container hardening
+│   ├── N8N.md                   # n8n workflow standards & idempotency
+│   ├── SUPABASE.md              # PostgreSQL migrations & RLS policies
+│   └── GIT.md                   # Conventional Commits & branching
+│
+├── config/
+│   ├── i18n-policy.json         # Localization policy configuration
+│   └── project-profile.json     # Active technology profile selector
+│
+├── locales/                     # Centralized localization dictionaries
+│   ├── en/                      # English (Default)
+│   ├── de/                      # German
+│   ├── fr/                      # French
+│   ├── fi/                      # Finnish
+│   ├── ru/                      # Russian
+│   └── ka/                      # Georgian (UI tag: GE)
+│
+├── scripts/
+│   ├── install_hooks.sh         # One-step Git & pre-commit setup script
+│   ├── validate_i18n.py         # 6-locale key consistency validator
+│   ├── security_check.py        # Secret leak & TLS/RLS vulnerability scanner
+│   ├── validate_n8n.py          # n8n workflow JSON validator
+│   └── validate_project.py      # Master project profile orchestrator
+│
+├── .github/
+│   └── workflows/
+│       ├── quality.yml          # Pre-commit & i18n CI gate
+│       ├── security.yml         # Security & secret scan CI gate
+│       └── tests.yml            # Automated test runner CI
+│
+└── templates/
+    ├── fullstack/               # FastAPI + React scaffolding
+    ├── automation/              # n8n + Docker + Supabase scaffolding
+    └── ai-agent/                # Google GenAI SDK agent scaffolding
+```
+
+---
+
+## 5. Quick Start & Activation
+
+### 1. Run Setup Script
+```bash
+./scripts/install_hooks.sh
+```
+This script:
+1. Initializes a Git repository on `main` (if not already initialized).
+2. Verifies `pre-commit` installation.
+3. Installs Git pre-commit hooks.
+4. Executes the validation suite across active profiles.
+
+### 2. Manual Verification
+You can execute individual or master validation suites at any time:
+```bash
+# Validate translation consistency across all 6 locales
+python3 scripts/validate_i18n.py
+
+# Scan for secret leaks and security anti-patterns
+python3 scripts/security_check.py
+
+# Validate exported n8n workflows
+python3 scripts/validate_n8n.py
+
+# Master validation orchestrator (reads project-profile.json)
+python3 scripts/validate_project.py
+
+# Run all pre-commit hooks manually
+pre-commit run --all-files
+```
+
+---
+
+## 6. Gemini CLI & Google Antigravity Integration
+
+### Gemini CLI
+- `GEMINI.md` is loaded automatically from the repository root.
+- Inspect loaded instructions:
+  ```bash
+  /memory show
+  ```
+- Reload instructions after updates:
+  ```bash
+  /memory reload
+  ```
+
+### Google Antigravity
+- Antigravity detects `GEMINI.md` alongside specialized workspace rules in `.agents/rules/`.
+- Technology standards in `standards/` are indexed and referenced dynamically according to `config/project-profile.json`.
+
+---
+
+## 7. License
+Internal Development Standard. Maintained for production-grade autonomous AI engineering.

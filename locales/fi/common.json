@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Yleinen tekoälykehityskehys",
+    "description": "Standardoidut tekoälyagenttien työnkulut ja laatuportit"
+  },
+  "common": {
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "delete": "Poista",
+    "confirm": "Vahvista",
+    "loading": "Ladataan...",
+    "language": "Kieli"
+  },
+  "errors": {
+    "notFound": "Resurssia ei löydy",
+    "unauthorized": "Luvaton pääsy",
+    "serverError": "Sisäinen palvelinvirhe"
+  }
+}

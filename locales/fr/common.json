@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Cadre universel de développement IA",
+    "description": "Flux de travail standardisés des agents IA et barrières de qualité"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "loading": "Chargement...",
+    "language": "Langue"
+  },
+  "errors": {
+    "notFound": "Ressource non trouvée",
+    "unauthorized": "Accès non autorisé",
+    "serverError": "Erreur interne du serveur"
+  }
+}

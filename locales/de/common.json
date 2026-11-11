@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Universelles KI-Entwicklungs-Framework",
+    "description": "Standardisierte KI-Agenten-Workflows und Qualitätsprüfungen"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "confirm": "Bestätigen",
+    "loading": "Wird geladen...",
+    "language": "Sprache"
+  },
+  "errors": {
+    "notFound": "Ressource nicht gefunden",
+    "unauthorized": "Unbefugter Zugriff",
+    "serverError": "Interner Serverfehler"
+  }
+}

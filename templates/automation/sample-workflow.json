@@ -1,0 +1,55 @@
+{
+  "name": "Sample Order Notification Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "webhook-orders",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Receive Webhook Order",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.body.isValid }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Filter Valid Orders",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {},
+      "id": "3",
+      "name": "Global Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [250, 500]
+    }
+  ],
+  "connections": {
+    "Receive Webhook Order": {
+      "main": [
+        [
+          {
+            "node": "Filter Valid Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
