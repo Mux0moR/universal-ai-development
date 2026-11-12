@@ -1,0 +1,69 @@
+# ==============================================================================
+# Production Docker Compose for Smart Bot & Cloudflare Zero-Trust Tunnel
+# ==============================================================================
+# Architecture:
+# - smart_bot: Unprivileged (UID 1000) Python 3.12 container running Aiogram + Gemini
+# - cloudflared: Cloudflare Tunnel daemon for zero-ingress webhook routing & security
+# ==============================================================================
+
+services:
+  smart_bot:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: smart_bot:latest
+    container_name: smart_bot_service
+    restart: always
+    env_file:
+      - ../.env
+    volumes:
+      - ../docs:/app/docs:rw
+      - ../storage:/app/storage:rw
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+        reservations:
+          cpus: "0.20"
+          memory: 128M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - internal_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared_tunnel
+    restart: always
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - smart_bot
+    profiles:
+      - tunnel
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
+    networks:
+      - internal_net
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: false

@@ -157,11 +157,17 @@ if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then
     fi
 
     echo "▶ Injecting 'telegram-rag-bot' Golden Reference blueprint..."
-    mkdir -p "${TARGET_DIR}/src" "${TARGET_DIR}/docs" "${TARGET_DIR}/tests" "${TARGET_DIR}/storage"
+    mkdir -p "${TARGET_DIR}/src" "${TARGET_DIR}/docs" "${TARGET_DIR}/tests" "${TARGET_DIR}/storage" "${TARGET_DIR}/deploy" "${TARGET_DIR}/handover"
     cp -r "${TEMPLATE_SRC}/src/." "${TARGET_DIR}/src/"
     cp -r "${TEMPLATE_SRC}/docs/." "${TARGET_DIR}/docs/"
     cp -r "${TEMPLATE_SRC}/locales/." "${TARGET_DIR}/locales/"
     cp -r "${TEMPLATE_SRC}/tests/." "${TARGET_DIR}/tests/"
+    if [[ -d "${TEMPLATE_SRC}/deploy" ]]; then
+        cp -r "${TEMPLATE_SRC}/deploy/." "${TARGET_DIR}/deploy/"
+    fi
+    if [[ -d "${TEMPLATE_SRC}/handover" ]]; then
+        cp -r "${TEMPLATE_SRC}/handover/." "${TARGET_DIR}/handover/"
+    fi
     cp "${TEMPLATE_SRC}/Dockerfile" "${TARGET_DIR}/"
     cp "${TEMPLATE_SRC}/docker-compose.yml" "${TARGET_DIR}/"
     cp "${TEMPLATE_SRC}/requirements.txt" "${TARGET_DIR}/"
