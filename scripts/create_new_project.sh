@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 # ==============================================================================
 # Universal AI Development Framework - Project Scaffolder & Blueprint Generator
 # ==============================================================================

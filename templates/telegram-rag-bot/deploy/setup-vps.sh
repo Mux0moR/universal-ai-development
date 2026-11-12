@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 # ==============================================================================
 # VPS Hardening & Initialization Script for Smart Bot
 # Target OS: Ubuntu 22.04 LTS / 24.04 LTS, Debian 12

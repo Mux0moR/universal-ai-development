@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 # ==============================================================================
 # Disaster Recovery / Restore Script for Smart Bot
 # Restores SQLite DBs, Vector Cache and Knowledge Base from Backup Archive

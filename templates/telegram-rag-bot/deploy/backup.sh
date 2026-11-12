@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 # ==============================================================================
 # Production Backup Script for Smart Bot
 # Creates point-in-time consistent backups of SQLite DBs, Vector Store & Docs
