@@ -110,7 +110,7 @@ BOT_MODE=polling
 # Knowledge & Multimodal AI
 GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 GEMINI_MODEL=gemini-3.5-flash-lite
-GEMINI_EMBEDDING_MODEL=gemini-embedding-001
+GEMINI_EMBEDDING_MODEL=gemini-embedding-2
 
 # Administration HQ Group & Master Admins
 ADMIN_CHAT_ID=-1004392400504

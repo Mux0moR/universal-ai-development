@@ -92,7 +92,7 @@ class Settings(BaseSettings):
         description="Gemini LLM model name for reasoning & multimodal STT",
     )
     gemini_embedding_model: str = Field(
-        default="gemini-embedding-001",
+        default="gemini-embedding-2",
         validation_alias="GEMINI_EMBEDDING_MODEL",
         description="Embedding model for vector retrieval",
     )

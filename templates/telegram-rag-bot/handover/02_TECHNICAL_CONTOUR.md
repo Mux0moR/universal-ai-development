@@ -3,7 +3,7 @@
 
 **Проект**: Автономный мультимодальный Telegram-ассистент с Wiki-first RAG («Smart Bot»)
 **Версия релиза**: `v1.0.0-golden`
-**Технологический стек**: Python 3.12/3.14, Aiogram 3.14, Google Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-001`), SQLite3 WAL, Docker, Cloudflare Zero Trust
+**Технологический стек**: Python 3.12/3.14, Aiogram 3.14, Google Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-2`), SQLite3 WAL, Docker, Cloudflare Zero Trust
 
 ---
 
@@ -88,7 +88,7 @@ flowchart TD
 | `WEBHOOK_SECRET` | Условно | `""` | Секретный ключ заголовка `X-Telegram-Bot-Api-Secret-Token`. |
 | `GEMINI_API_KEY` | **Да** | — | API-ключ Google AI Studio. Имеет тип `SecretStr`, никогда не логируется. |
 | `GEMINI_MODEL` | Нет | `gemini-3.5-flash-lite` | Рабочая языковая модель для RAG и распознавания речи. |
-| `GEMINI_EMBEDDING_MODEL` | Нет | `gemini-embedding-001` | Модель семантических векторных эмбеддингов базы знаний. |
+| `GEMINI_EMBEDDING_MODEL` | Нет | `gemini-embedding-2` | Модель семантических векторных эмбеддингов базы знаний. |
 | `ADMIN_CHAT_ID` | Нет | `None` | Telegram Chat ID группы редакции («Штаб») для оповещений и загрузок. |
 | `ADMIN_USER_IDS` | Нет | `""` | Список Telegram ID администраторов через запятую. |
 | `RATE_LIMIT_DELAY` | Нет | `1.0` | Минимальный интервал между запросами от одного пользователя (сек). |
