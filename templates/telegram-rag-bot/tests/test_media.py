@@ -71,8 +71,8 @@ def test_video_note_speech_only_transcription() -> None:
             user_prompt=VIDEO_NOTE_STT_PROMPT,
         )
 
-        # Check that answer was edited with transcription and answer
-        status_msg.edit_text.assert_awaited_once_with(
+        # Check that answer was delivered directly via message.answer in HTML mode
+        message.answer.assert_awaited_once_with(
             "Transcribed: Привет! Расскажи как ты работаешь?\nAnswer: Я работаю на базе Wiki.",
             parse_mode="HTML",
         )
@@ -123,7 +123,7 @@ def test_video_note_silent_no_speech() -> None:
             t=mock_t,
         )
 
-        status_msg.edit_text.assert_awaited_once_with("bot.no_speech_detected")
+        message.answer.assert_awaited_once_with("bot.no_speech_detected")
         ai_service.generate_rag_answer.assert_not_awaited()
 
     asyncio.run(run_test())

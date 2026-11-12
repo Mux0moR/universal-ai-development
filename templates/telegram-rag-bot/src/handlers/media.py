@@ -1,20 +1,21 @@
-"""Multimodal media handlers for voice notes (.ogg) and video notes (circles)."""
+"""Multimodal media handlers for voice notes and video round notes."""
 
 from __future__ import annotations
 
+import html
 import io
 import logging
-from typing import Any, Callable
+from collections.abc import Callable
 
 from aiogram import Bot, F, Router
-from aiogram.enums import ChatAction
 from aiogram.types import Message
+from aiogram.utils.chat_action import ChatActionSender
 
 from src.config import Settings
 from src.rag.retriever import WikiRetriever
 from src.services.ai_service import AIService
 from src.storage.dialog_memory import DialogMemory
-from src.utils.telegram_helpers import answer_in_chunks, safe_edit_message
+from src.utils.telegram_helpers import answer_in_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -55,62 +56,57 @@ async def handle_voice_message(
         await message.answer(t("bot.file_too_large"))
         return
 
-    try:
-        await bot.send_chat_action(chat_id=message.chat.id, action=ChatAction.RECORD_VOICE)
-    except Exception:
-        pass
+    async with ChatActionSender.typing(
+        chat_id=message.chat.id,
+        bot=bot,
+        interval=4.0,
+        initial_sleep=0.0,
+    ):
+        # Download voice bytes into memory buffer
+        buffer = io.BytesIO()
+        try:
+            await bot.download(message.voice.file_id, destination=buffer)
+        except Exception as err:
+            logger.error(f"Failed to download voice note: {err}")
+            await message.answer(t("bot.error_generic"))
+            return
 
-    status_msg = await message.answer(t("bot.processing"))
+        voice_bytes = buffer.getvalue()
 
-    # Download voice bytes into memory buffer
-    buffer = io.BytesIO()
-    try:
-        await bot.download(message.voice.file_id, destination=buffer)
-    except Exception as err:
-        logger.error(f"Failed to download voice note: {err}")
-        await status_msg.edit_text(t("bot.error_generic"))
-        return
+        # Transcribe via Gemini multimodal perception
+        transcription = await ai_service.transcribe_multimodal_bytes(
+            data=voice_bytes,
+            mime_type="audio/ogg",
+            user_prompt=VOICE_NOTE_STT_PROMPT,
+        )
 
-    voice_bytes = buffer.getvalue()
+        if not transcription.strip():
+            await message.answer(t("bot.no_speech_detected"))
+            return
 
-    # Transcribe via Gemini multimodal perception
-    transcription = await ai_service.transcribe_multimodal_bytes(
-        data=voice_bytes,
-        mime_type="audio/ogg",
-        user_prompt=VOICE_NOTE_STT_PROMPT,
-    )
+        transcription = transcription.strip()
+        user_id = message.from_user.id
 
-    if not transcription.strip():
-        await status_msg.edit_text(t("bot.no_speech_detected"))
-        return
+        # Retrieve context and generate answer
+        context_chunks = await retriever.retrieve_context(
+            transcription,
+            top_k=2,
+            min_threshold=settings.rag_similarity_threshold,
+        )
+        history = await dialog_memory.get_history(user_id, limit=6)
+        answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
 
-    transcription = transcription.strip()
-    user_id = message.from_user.id
+        # Save to dialog memory
+        await dialog_memory.add_turn(user_id, "user", f"[Voice] {transcription}")
+        await dialog_memory.add_turn(user_id, "model", answer)
 
-    # Retrieve context and generate answer
-    context_chunks = await retriever.retrieve_context(
-        transcription,
-        top_k=2,
-        min_threshold=settings.rag_similarity_threshold,
-    )
-    history = await dialog_memory.get_history(user_id, limit=6)
-    answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
+        reply_text = t(
+            "bot.voice_transcribed",
+            text=html.escape(transcription),
+            answer=answer,
+        )
 
-    # Save to dialog memory
-    await dialog_memory.add_turn(user_id, "user", f"[Voice] {transcription}")
-    await dialog_memory.add_turn(user_id, "model", answer)
-
-    reply_text = t(
-        "bot.voice_transcribed",
-        text=transcription,
-        answer=answer,
-    )
-
-    if len(reply_text) > 4000:
-        await status_msg.delete()
         await answer_in_chunks(message, reply_text, parse_mode="HTML")
-    else:
-        await safe_edit_message(status_msg, reply_text, parse_mode="HTML")
 
 
 @router.message(F.video_note)
@@ -131,56 +127,51 @@ async def handle_video_note_message(
         await message.answer(t("bot.file_too_large"))
         return
 
-    try:
-        await bot.send_chat_action(chat_id=message.chat.id, action=ChatAction.RECORD_VIDEO_NOTE)
-    except Exception:
-        pass
+    async with ChatActionSender.typing(
+        chat_id=message.chat.id,
+        bot=bot,
+        interval=4.0,
+        initial_sleep=0.0,
+    ):
+        # Download round video note bytes into memory buffer
+        buffer = io.BytesIO()
+        try:
+            await bot.download(message.video_note.file_id, destination=buffer)
+        except Exception as err:
+            logger.error(f"Failed to download video note: {err}")
+            await message.answer(t("bot.error_generic"))
+            return
 
-    status_msg = await message.answer(t("bot.processing"))
+        video_bytes = buffer.getvalue()
 
-    # Download round video note bytes into memory buffer
-    buffer = io.BytesIO()
-    try:
-        await bot.download(message.video_note.file_id, destination=buffer)
-    except Exception as err:
-        logger.error(f"Failed to download video note: {err}")
-        await status_msg.edit_text(t("bot.error_generic"))
-        return
+        # Extract only spoken speech via Gemini multimodal perception
+        transcription = await ai_service.transcribe_multimodal_bytes(
+            data=video_bytes,
+            mime_type="video/mp4",
+            user_prompt=VIDEO_NOTE_STT_PROMPT,
+        )
 
-    video_bytes = buffer.getvalue()
+        if not transcription.strip():
+            await message.answer(t("bot.no_speech_detected"))
+            return
 
-    # Extract only spoken speech via Gemini multimodal perception
-    transcription = await ai_service.transcribe_multimodal_bytes(
-        data=video_bytes,
-        mime_type="video/mp4",
-        user_prompt=VIDEO_NOTE_STT_PROMPT,
-    )
+        transcription = transcription.strip()
+        user_id = message.from_user.id
+        context_chunks = await retriever.retrieve_context(
+            transcription,
+            top_k=2,
+            min_threshold=settings.rag_similarity_threshold,
+        )
+        history = await dialog_memory.get_history(user_id, limit=6)
+        answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
 
-    if not transcription.strip():
-        await status_msg.edit_text(t("bot.no_speech_detected"))
-        return
+        await dialog_memory.add_turn(user_id, "user", f"[Video Note] {transcription}")
+        await dialog_memory.add_turn(user_id, "model", answer)
 
-    transcription = transcription.strip()
-    user_id = message.from_user.id
-    context_chunks = await retriever.retrieve_context(
-        transcription,
-        top_k=2,
-        min_threshold=settings.rag_similarity_threshold,
-    )
-    history = await dialog_memory.get_history(user_id, limit=6)
-    answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
+        reply_text = t(
+            "bot.video_transcribed",
+            text=html.escape(transcription),
+            answer=answer,
+        )
 
-    await dialog_memory.add_turn(user_id, "user", f"[Video Note] {transcription}")
-    await dialog_memory.add_turn(user_id, "model", answer)
-
-    reply_text = t(
-        "bot.video_transcribed",
-        text=transcription,
-        answer=answer,
-    )
-
-    if len(reply_text) > 4000:
-        await status_msg.delete()
         await answer_in_chunks(message, reply_text, parse_mode="HTML")
-    else:
-        await safe_edit_message(status_msg, reply_text, parse_mode="HTML")

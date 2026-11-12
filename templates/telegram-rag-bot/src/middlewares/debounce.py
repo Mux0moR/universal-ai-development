@@ -38,6 +38,13 @@ class DebounceMiddleware(BaseMiddleware):
         user_id = event.from_user.id
         text = event.text.strip()
 
+        # Trigger instant typing action for immediate visual feedback
+        try:
+            if event.bot:
+                await event.bot.send_chat_action(chat_id=event.chat.id, action="typing")
+        except Exception:
+            pass
+
         if user_id not in self.user_buffers:
             self.user_buffers[user_id] = []
 
