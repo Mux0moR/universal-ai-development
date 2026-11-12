@@ -32,14 +32,14 @@ def test_long_message_split_cleanly() -> None:
 def test_markdown_to_telegram_html_conversion() -> None:
     raw_md = (
         "Here are features:\n"
-        "* **Multimodal:** Supports text and (`.ogg`/Opus) audio.\n"
+        "* **Multimodal:** Supports text, voice notes, and video notes.\n"
         "* **Model:** Powered by `gemini-3.5-flash-lite`.\n"
         "### Section Header\n"
         "Check <tag> & `code with <br>`"
     )
     html_out = markdown_to_telegram_html(raw_md)
 
-    assert "• <b>Multimodal:</b> Supports text and (<code>.ogg</code>/Opus) audio." in html_out
+    assert "• <b>Multimodal:</b> Supports text, voice notes, and video notes." in html_out
     assert "• <b>Model:</b> Powered by <code>gemini-3.5-flash-lite</code>." in html_out
     assert "<b>Section Header</b>" in html_out
     assert "&lt;tag&gt; &amp; <code>code with &lt;br&gt;</code>" in html_out
