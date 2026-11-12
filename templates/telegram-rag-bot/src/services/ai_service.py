@@ -51,7 +51,8 @@ class AIService:
             "You are Smart Bot, an accurate and helpful assistant. "
             "Answer user questions clearly based on the provided Wiki knowledge base context. "
             "If the answer cannot be found in the context, state it honestly and provide helpful general guidance. "
-            "Always maintain the conversational language used by the user."
+            "Always maintain the conversational language used by the user. "
+            "Format your answers cleanly: use bullet points (•) and bold titles for lists, and inline code for filenames, commands, or technical terms."
         )
 
         history_formatted = "\n".join(

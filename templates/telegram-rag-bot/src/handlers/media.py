@@ -14,7 +14,7 @@ from src.config import Settings
 from src.rag.retriever import WikiRetriever
 from src.services.ai_service import AIService
 from src.storage.dialog_memory import DialogMemory
-from src.utils.telegram_helpers import answer_in_chunks
+from src.utils.telegram_helpers import answer_in_chunks, safe_edit_message
 
 logger = logging.getLogger(__name__)
 
@@ -108,9 +108,9 @@ async def handle_voice_message(
 
     if len(reply_text) > 4000:
         await status_msg.delete()
-        await answer_in_chunks(message, reply_text)
+        await answer_in_chunks(message, reply_text, parse_mode="HTML")
     else:
-        await status_msg.edit_text(reply_text)
+        await safe_edit_message(status_msg, reply_text, parse_mode="HTML")
 
 
 @router.message(F.video_note)
@@ -181,6 +181,6 @@ async def handle_video_note_message(
 
     if len(reply_text) > 4000:
         await status_msg.delete()
-        await answer_in_chunks(message, reply_text)
+        await answer_in_chunks(message, reply_text, parse_mode="HTML")
     else:
-        await status_msg.edit_text(reply_text)
+        await safe_edit_message(status_msg, reply_text, parse_mode="HTML")

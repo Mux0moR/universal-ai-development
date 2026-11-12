@@ -73,7 +73,8 @@ def test_video_note_speech_only_transcription() -> None:
 
         # Check that answer was edited with transcription and answer
         status_msg.edit_text.assert_awaited_once_with(
-            "Transcribed: Привет! Расскажи как ты работаешь?\nAnswer: Я работаю на базе Wiki."
+            "Transcribed: Привет! Расскажи как ты работаешь?\nAnswer: Я работаю на базе Wiki.",
+            parse_mode="HTML",
         )
 
     asyncio.run(run_test())

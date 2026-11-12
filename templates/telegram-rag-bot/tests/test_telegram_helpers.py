@@ -1,8 +1,16 @@
-"""Unit tests for Telegram message splitting utilities."""
+"""Unit tests for Telegram message formatting and splitting utilities."""
 
 from __future__ import annotations
 
-from src.utils.telegram_helpers import split_message_text
+import asyncio
+from unittest.mock import AsyncMock, MagicMock
+
+from src.utils.telegram_helpers import (
+    answer_in_chunks,
+    markdown_to_telegram_html,
+    safe_edit_message,
+    split_message_text,
+)
 
 
 def test_short_message_not_split() -> None:
@@ -19,3 +27,42 @@ def test_long_message_split_cleanly() -> None:
     assert len(chunks) == 2
     assert chunks[0] == paragraph
     assert chunks[1] == paragraph
+
+
+def test_markdown_to_telegram_html_conversion() -> None:
+    raw_md = (
+        "Here are features:\n"
+        "* **Multimodal:** Supports text and (`.ogg`/Opus) audio.\n"
+        "* **Model:** Powered by `gemini-3.5-flash-lite`.\n"
+        "### Section Header\n"
+        "Check <tag> & `code with <br>`"
+    )
+    html_out = markdown_to_telegram_html(raw_md)
+
+    assert "• <b>Multimodal:</b> Supports text and (<code>.ogg</code>/Opus) audio." in html_out
+    assert "• <b>Model:</b> Powered by <code>gemini-3.5-flash-lite</code>." in html_out
+    assert "<b>Section Header</b>" in html_out
+    assert "&lt;tag&gt; &amp; <code>code with &lt;br&gt;</code>" in html_out
+
+
+def test_markdown_to_telegram_html_preserves_existing_tags() -> None:
+    input_text = "🎙 <b>Header:</b>\n<i>User Query</i>\n\n* **Bullet:** Item"
+    html_out = markdown_to_telegram_html(input_text)
+    assert "🎙 <b>Header:</b>" in html_out
+    assert "<i>User Query</i>" in html_out
+    assert "• <b>Bullet:</b> Item" in html_out
+
+
+def test_safe_edit_message_fallback_on_error() -> None:
+    async def run_test() -> None:
+        message = MagicMock()
+        # Simulate TelegramBadRequest on HTML parsing, success on fallback
+        message.edit_text = AsyncMock(side_effect=[Exception("Entity parse error"), MagicMock()])
+        await safe_edit_message(message, "Some text with **bold**", parse_mode="HTML")
+        assert message.edit_text.call_count == 2
+        # First call with HTML
+        assert message.edit_text.call_args_list[0].kwargs.get("parse_mode") == "HTML"
+        # Second fallback call without parse_mode
+        assert message.edit_text.call_args_list[1].kwargs.get("parse_mode") is None
+
+    asyncio.run(run_test())
