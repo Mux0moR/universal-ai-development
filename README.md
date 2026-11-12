@@ -129,7 +129,39 @@ universal-ai-development/
 
 ---
 
-## 5. Quick Start & Activation
+## 5. Project Scaffolder & Production Blueprints
+
+The framework includes a standalone CLI generator ([`scripts/create_new_project.sh`](scripts/create_new_project.sh)) to scaffold new standardized repositories in seconds:
+
+### Blank Project (Standard Quality Gates Only)
+```bash
+./scripts/create_new_project.sh \
+  --name my_new_app \
+  --target /path/to/my_new_app \
+  --profiles python,docker
+```
+
+### Production Blueprint: `telegram-rag-bot` (Golden Reference)
+Scaffolds a complete, battle-tested multimodal AI assistant with Wiki-First RAG, native voice & video speech perception, interactive `/admin` control panel, and SQLite audit logging:
+```bash
+./scripts/create_new_project.sh \
+  --name auto_dealership_bot \
+  --target /home/ingvar/clients/auto_dealership_bot \
+  --template telegram-rag-bot
+```
+
+The generated project comes with:
+- Full `aiogram 3.x` async core and Google GenAI SDK integration (`gemini-3.5-flash-lite`);
+- Section-based Markdown chunker and vector retrieval store;
+- Interactive Telegram `/admin` dashboard and `/docs` article management;
+- Persistent SQLite audit logging (`knowledge_audit_log`);
+- Synchronized translations across all 6 locales;
+- Complete 20-unit test suite (`pytest`) passing out of the box;
+- Hardened multi-stage `Dockerfile` and `docker-compose.yml` (Polling & Cloudflare Tunnel profiles).
+
+---
+
+## 6. Quick Start & Activation
 
 ### 1. Run Setup Script
 ```bash

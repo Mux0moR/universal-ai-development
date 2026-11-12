@@ -32,3 +32,9 @@ htmlcov/
 # OS generated
 .DS_Store
 Thumbs.db
+
+# Storage & Database artifacts (runtime data)
+/storage/
+*.sqlite3
+*.db
+vector_index.json

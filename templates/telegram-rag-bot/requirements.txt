@@ -1,0 +1,17 @@
+# Telegram Bot Framework
+aiogram>=3.17.0
+
+# Google AI & LLM SDK
+google-genai>=1.70.0
+
+# Configuration & Secrets
+pydantic>=2.7.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+
+# Asynchronous Storage & Database
+aiosqlite>=0.20.0
+
+# Testing & Quality
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

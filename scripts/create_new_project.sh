@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Universal AI Development Framework - Project Scaffolder & Generator
+# Universal AI Development Framework - Project Scaffolder & Blueprint Generator
 # ==============================================================================
 # Usage:
-#   ./scripts/create_new_project.sh --name smart_bot --target /path/to/smart_bot --profiles python,docker
+#   ./scripts/create_new_project.sh --name my_app --target /path/to/my_app --profiles python,docker --template telegram-rag-bot
 # ==============================================================================
 
 set -euo pipefail
@@ -14,6 +14,7 @@ TEMPLATE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 PROJECT_NAME=""
 TARGET_DIR=""
 PROFILES="python,docker"
+TEMPLATE="blank"
 
 print_usage() {
     cat <<EOF
@@ -24,10 +25,16 @@ Options:
   -t, --target PATH     Target project directory (required)
   -p, --profiles LIST   Comma-separated active profiles (default: python,docker)
                         Available: python, typescript, docker, n8n, supabase
+  -m, --template NAME   Production blueprint preset (default: blank)
+                        Available: blank, telegram-rag-bot
   -h, --help            Show this help message and exit
 
-Example:
-  $(basename "$0") --name smart_bot --target /home/ingvar/Antigravity/smart_bot --profiles python,docker
+Examples:
+  # Scaffold standard blank project
+  $(basename "$0") --name my_project --target /path/to/my_project --profiles python,docker
+
+  # Scaffold full production-ready Wiki-first RAG Telegram bot
+  $(basename "$0") --name clinic_bot --target /path/to/clinic_bot --template telegram-rag-bot
 EOF
 }
 
@@ -44,6 +51,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         -p|--profiles)
             PROFILES="$2"
+            shift 2
+            ;;
+        -m|--template)
+            TEMPLATE="$2"
             shift 2
             ;;
         -h|--help)
@@ -70,6 +81,7 @@ echo "================================================================="
 echo "▶ Project Name: ${PROJECT_NAME}"
 echo "▶ Target Path:  ${TARGET_DIR}"
 echo "▶ Profiles:     ${PROFILES}"
+echo "▶ Template:     ${TEMPLATE}"
 echo "-----------------------------------------------------------------"
 
 # Create target directory
@@ -136,8 +148,36 @@ cat <<EOF > "${TARGET_DIR}/config/project-profile.json"
 }
 EOF
 
-# Generate base README.md for new project
-cat <<EOF > "${TARGET_DIR}/README.md"
+# Handle Blueprint Templates
+if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then
+    TEMPLATE_SRC="${TEMPLATE_ROOT}/templates/telegram-rag-bot"
+    if [[ ! -d "${TEMPLATE_SRC}" ]]; then
+        echo "Error: Template '${TEMPLATE}' not found at ${TEMPLATE_SRC}" >&2
+        exit 1
+    fi
+
+    echo "▶ Injecting 'telegram-rag-bot' Golden Reference blueprint..."
+    mkdir -p "${TARGET_DIR}/src" "${TARGET_DIR}/docs" "${TARGET_DIR}/tests" "${TARGET_DIR}/storage"
+    cp -r "${TEMPLATE_SRC}/src/." "${TARGET_DIR}/src/"
+    cp -r "${TEMPLATE_SRC}/docs/." "${TARGET_DIR}/docs/"
+    cp -r "${TEMPLATE_SRC}/locales/." "${TARGET_DIR}/locales/"
+    cp -r "${TEMPLATE_SRC}/tests/." "${TARGET_DIR}/tests/"
+    cp "${TEMPLATE_SRC}/Dockerfile" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/docker-compose.yml" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/requirements.txt" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/.env.example" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/README.md" "${TARGET_DIR}/"
+
+    mkdir -p "${TARGET_DIR}/storage"
+
+    # Replace template placeholder project names
+    sed -i "s/smart_bot_service/${PROJECT_NAME}_service/g" "${TARGET_DIR}/docker-compose.yml"
+    sed -i "s/smart_bot/${PROJECT_NAME}/g" "${TARGET_DIR}/docker-compose.yml"
+    sed -i "s/# Smart Bot/# ${PROJECT_NAME}/g" "${TARGET_DIR}/README.md"
+
+elif [[ "${TEMPLATE}" == "blank" ]]; then
+    # Generate base README.md for new blank project
+    cat <<EOF > "${TARGET_DIR}/README.md"
 # ${PROJECT_NAME}
 
 Autonomous AI application developed under the **Universal AI Development Standard**.
@@ -160,6 +200,9 @@ Autonomous AI application developed under the **Universal AI Development Standar
 python3 scripts/validate_project.py
 \`\`\`
 EOF
+else
+    echo "Warning: Unknown template '${TEMPLATE}'. Proceeding with blank scaffold."
+fi
 
 # Ensure all scripts are executable
 chmod +x "${TARGET_DIR}/scripts/"*.sh "${TARGET_DIR}/scripts/"*.py
