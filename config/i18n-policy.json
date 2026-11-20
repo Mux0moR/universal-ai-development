@@ -7,7 +7,8 @@
     "fr",
     "fi",
     "ru",
-    "ka"
+    "ka",
+    "el"
   ],
   "uiDisplayCodes": {
     "en": "EN",
@@ -15,7 +16,8 @@
     "fr": "FR",
     "fi": "FI",
     "ru": "RU",
-    "ka": "GE"
+    "ka": "GE",
+    "el": "EL"
   },
   "localesDir": "locales",
   "fallbackLocale": "en",

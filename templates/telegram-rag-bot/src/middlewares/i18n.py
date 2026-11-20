@@ -1,4 +1,4 @@
-"""Internationalization (i18n) middleware supporting 6 locales."""
+"""Internationalization (i18n) middleware supporting 7 locales."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from aiogram.types import TelegramObject, User
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_LOCALES = ["en", "de", "fr", "fi", "ru", "ka"]
+SUPPORTED_LOCALES = ["en", "de", "fr", "fi", "ru", "ka", "el"]
 USER_PREFERENCES: dict[int, str] = {}
 
 

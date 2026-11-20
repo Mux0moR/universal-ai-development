@@ -12,13 +12,13 @@ This rule guides autonomous agents in planning, writing, testing, and refactorin
 2. **Language Invariant**:
    - Technical development language is exclusively **English**.
    - Identifiers, comments, docstrings, commit messages, branch names, and documentation MUST be in English.
-   - User-facing text must be localized through dictionaries in `locales/` (en, de, fr, fi, ru, ka).
+   - User-facing text must be localized through dictionaries in `locales/` (en, de, fr, fi, ru, ka, el), with `en` as the mandatory default.
 
 3. **Autonomous Task Lifecycle**:
    - **Phase 1: Analyze**: Inspect workspace and active profiles.
    - **Phase 2: Plan**: Formulate steps, identify touchpoints and regression risks.
    - **Phase 3: Implement**: Produce clean, modular, strongly-typed code adhering to `standards/`.
-   - **Phase 4: Localize**: Add translation keys across all six locales simultaneously.
+   - **Phase 4: Localize**: Add translation keys across all seven locales simultaneously.
    - **Phase 5: Validate**: Execute automated validators:
      - `python3 scripts/validate_project.py`
      - `python3 scripts/validate_i18n.py`

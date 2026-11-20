@@ -3,7 +3,7 @@
 ## Architecture Overview
 - **Backend (`backend/`)**: FastAPI, Pydantic v2, Ruff, Mypy strict, Pytest.
 - **Frontend (`frontend/`)**: React, Vite, TypeScript strict, ESLint, Prettier.
-- **Localization**: Centralized in `locales/` (en, de, fr, fi, ru, ka).
+- **Localization**: Centralized in `locales/` (en, de, fr, fi, ru, ka, el - default: en).
 
 ## Getting Started
 1. Consult:

@@ -99,7 +99,7 @@ def validate(locales_dir_override: Path | None = None) -> bool:
             errors.append(f"Missing locale directory: {locale_path}")
 
     if errors:
-        return report(errors)
+        return report(errors, locales, default_locale)
 
     # 2. Collect reference translation files
     default_path = locales_dir / default_locale
@@ -107,7 +107,7 @@ def validate(locales_dir_override: Path | None = None) -> bool:
 
     if not reference_files:
         errors.append(f"No translation JSON files found in default locale path: {default_path}")
-        return report(errors)
+        return report(errors, locales, default_locale)
 
     # 3. Check each file against all other locales
     for reference_file in reference_files:
@@ -166,10 +166,14 @@ def validate(locales_dir_override: Path | None = None) -> bool:
                             f"[{locale}] Empty translation string in {relative_path}:{key}"
                         )
 
-    return report(errors)
+    return report(errors, locales, default_locale)
 
 
-def report(errors: list[str]) -> bool:
+def report(
+    errors: list[str],
+    locales: list[str] | None = None,
+    default_locale: str = "en",
+) -> bool:
     if errors:
         print("\n❌ TRANSLATION VALIDATION FAILED\n")
         for error in errors:
@@ -177,8 +181,11 @@ def report(errors: list[str]) -> bool:
         print(f"\nTotal errors: {len(errors)}")
         return False
 
+    locales_list = f" ({', '.join(locales)})" if locales else ""
+    count_str = f"all {len(locales)} locales" if locales else "all locales"
     print("✅ Translation validation passed.")
-    print("All locale files are structurally consistent across all 6 locales (en, de, fr, fi, ru, ka).")
+    print(f"All locale files are structurally consistent across {count_str}{locales_list}.")
+    print(f"Mandatory default & fallback locale: '{default_locale}'.")
     return True
 
 

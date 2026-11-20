@@ -5,21 +5,22 @@ Ensures flawless multilingual delivery across all user-facing interfaces with ze
 
 ## Core Localization Invariants
 
-1. **Six Obligatory Locales**:
-   - `en`: English (Default interface language, fallback locale)
+1. **Seven Obligatory Locales**:
+   - `en`: English (Mandatory default interface language, fallback locale)
    - `de`: German
    - `fr`: French
    - `fi`: Finnish
    - `ru`: Russian
    - `ka`: Georgian (Technical directory & BCP 47 code `ka`, UI label `GE`)
+   - `el`: Greek (Technical directory & BCP 47 code `el`, UI label `EL`)
 
 2. **Zero Hardcoded Strings**:
    - Never embed hardcoded user-facing strings into application code, components, templates, or error messages returned to clients.
    - All user strings must reference a translation key via the centralized i18n service (e.g. `t("common.save")`).
 
 3. **Atomic Key Synchronization**:
-   - Every added or modified translation key in English (`locales/en/*.json`) MUST be simultaneously added to all other five language dictionaries (`de`, `fr`, `fi`, `ru`, `ka`).
-   - Partial translations or missing keys fail the build and block Git commits.
+   - Every added or modified translation key in English (`locales/en/*.json`) MUST be simultaneously added to all other six language dictionaries (`de`, `fr`, `fi`, `ru`, `ka`, `el`).
+   - English (`en`) is the source of truth; partial translations or missing keys fail the build and block Git commits.
 
 4. **Translation Quality & Formatting**:
    - Preserves interpolation placeholders (e.g. `{name}`, `{{count}}`), pluralization rules, and regional number/date formatting.

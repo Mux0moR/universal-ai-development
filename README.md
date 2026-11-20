@@ -1,6 +1,6 @@
 # Universal AI Development Framework
 
-> **One Codebase · One Technical Language · Six Interface Languages · Automated Quality Control**
+> **One Codebase · One Technical Language · Seven Interface Languages (Default: EN) · Automated Quality Control**
 > Unified engineering standard and quality gates for **Gemini CLI** and **Google Antigravity**.
 
 ---
@@ -51,9 +51,9 @@ Governed dynamically by `config/project-profile.json`:
 
 ---
 
-## 3. Multilingual Policy (6 Locales)
+## 3. Multilingual Policy (7 Locales)
 
-All user-facing text is localized across 6 mandatory locales. English is the default:
+All user-facing text is localized across 7 mandatory locales. English is the mandatory default and fallback:
 
 | Language | Directory / BCP 47 Code | UI Display Code | Default |
 | :--- | :--- | :--- | :--- |
@@ -63,8 +63,9 @@ All user-facing text is localized across 6 mandatory locales. English is the def
 | **Finnish** | `fi` | `FI` | NO |
 | **Russian** | `ru` | `RU` | NO |
 | **Georgian** | `ka` | `GE` | NO |
+| **Greek** | `el` | `EL` | NO |
 
-> **Note on Georgian**: In technical directory paths and JSON configurations, the standard code `ka` (locale `ka-GE`) is used. For user interfaces, the display tag `GE` is utilized.
+> **Note on Georgian & Greek**: In technical directory paths and JSON configurations, standard BCP 47 codes (`ka` and `el`) are used. For user interfaces, the display tags `GE` and `EL` are utilized.
 
 ---
 
@@ -106,11 +107,12 @@ universal-ai-development/
 │   ├── fr/                      # French
 │   ├── fi/                      # Finnish
 │   ├── ru/                      # Russian
-│   └── ka/                      # Georgian (UI tag: GE)
+│   ├── ka/                      # Georgian (UI tag: GE)
+│   └── el/                      # Greek (UI tag: EL)
 │
 ├── scripts/
 │   ├── install_hooks.sh         # One-step Git & pre-commit setup script
-│   ├── validate_i18n.py         # 6-locale key consistency validator
+│   ├── validate_i18n.py         # 7-locale key consistency validator (English default)
 │   ├── security_check.py        # Secret leak & TLS/RLS vulnerability scanner
 │   ├── validate_n8n.py          # n8n workflow JSON validator
 │   └── validate_project.py      # Master project profile orchestrator
@@ -155,8 +157,8 @@ The generated project comes with:
 - Section-based Markdown chunker and vector retrieval store;
 - Interactive Telegram `/admin` dashboard and `/docs` article management;
 - Persistent SQLite audit logging (`knowledge_audit_log`);
-- Synchronized translations across all 6 locales;
-- Complete 20-unit test suite (`pytest`) passing out of the box;
+- Synchronized translations across all 7 locales (English as default);
+- Complete test suite (`pytest`) passing out of the box;
 - Hardened multi-stage `Dockerfile` and `docker-compose.yml` (Polling & Cloudflare Tunnel profiles).
 
 ---
@@ -176,7 +178,7 @@ This script:
 ### 2. Manual Verification
 You can execute individual or master validation suites at any time:
 ```bash
-# Validate translation consistency across all 6 locales
+# Validate translation consistency across all 7 locales (English default)
 python3 scripts/validate_i18n.py
 
 # Scan for secret leaks and security anti-patterns

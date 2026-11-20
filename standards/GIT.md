@@ -37,6 +37,6 @@ Commit messages MUST follow the Conventional Commits specification in English:
 ## 4. Pull Request Checklist
 Before opening or merging a PR:
 1. All local pre-commit hooks passed.
-2. Translation files across all 6 locales are consistent.
+2. Translation files across all 7 locales are consistent (English `en` as default).
 3. Tests executed and passed.
 4. Clean diff without leftover debug logs, credentials, or temporary files.

@@ -41,13 +41,13 @@ Always write in English:
 - Test names and test descriptions.
 - Configuration documentation.
 
-Never write technical comments or identifiers in Russian, German, French, Finnish, or Georgian.
+Never write technical comments or identifiers in Russian, German, French, Finnish, Georgian, or Greek.
 
 All code must be understandable to an international, English-speaking development team.
 
 ### 3. MULTILINGUAL APPLICATION POLICY
 
-The application must support six interface languages:
+The application must support seven interface languages:
 
 | Language | Locale | Default |
 |---|---|---|
@@ -57,8 +57,9 @@ The application must support six interface languages:
 | Finnish | fi | NO |
 | Russian | ru | NO |
 | Georgian | ka | NO |
+| Greek | el | NO |
 
-English (en) is the mandatory default language.
+English (en) is the mandatory default language and fallback locale.
 
 All user-facing text must be localized.
 
@@ -77,7 +78,7 @@ This includes:
 
 Use a centralized i18n architecture.
 
-Every new translation key must be added to all six language dictionaries.
+Every new translation key must be added to all seven language dictionaries.
 
 Never remove or rename existing translation keys without checking their usage throughout the project.
 
@@ -223,7 +224,7 @@ PHASE 3 — IMPLEMENT
 Make focused changes following all project standards.
 
 PHASE 4 — LOCALIZE
-Add or update all six language dictionaries.
+Add or update all seven language dictionaries. English (en) remains the reference default.
 
 PHASE 5 — VALIDATE
 Run formatting, static analysis, localization checks, and tests.
@@ -254,14 +255,15 @@ Never silently ignore mandatory project requirements.
 
 ONE CODEBASE.
 ONE TECHNICAL LANGUAGE.
-SIX USER INTERFACE LANGUAGES.
+SEVEN USER INTERFACE LANGUAGES.
 AUTOMATED QUALITY CONTROL.
 
 Development language: English.
 Technical documentation: English.
-User interface: EN, DE, FR, FI, RU, GE.
-Default interface language: English.
+User interface: EN, DE, FR, FI, RU, GE, EL.
+Default interface language: English (en).
 Internal Georgian locale: ka.
+Internal Greek locale: el.
 
 All changes must be secure, tested, maintainable, and ready for review.
 

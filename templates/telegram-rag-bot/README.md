@@ -28,7 +28,7 @@ flowchart TD
     subgraph BotCore["Smart Bot Core Engine (aiogram 3.x)"]
         Debounce["Debounce Middleware (1.5s)"]
         Throttle["Throttling Middleware (Rate Limit)"]
-        I18n["i18n Middleware (6 Locales)"]
+        I18n["i18n Middleware (7 Locales - Default: EN)"]
         Router["Modular Dispatcher & Routers"]
         AlertService["Alert & Incident Service"]
     end
@@ -98,14 +98,15 @@ flowchart TD
 * **Incident Alerting**: Global unhandled exceptions captured by `@dp.error()` are immediately dispatched as structured incident alerts to the Telegram Admin HQ chat.
 * **Anti-Flood & Debounce**: Rapid consecutive user messages are accumulated within a 1.5s debounce buffer into a single prompt.
 
-### 5. Multilingual Interface (6 Synchronized Locales)
-Full UI internationalization across 6 languages with 100% key parity enforced by automated quality gates:
+### 5. Multilingual Interface (7 Synchronized Locales)
+Full UI internationalization across 7 languages with 100% key parity enforced by automated quality gates (English is the mandatory default and fallback):
 * 🇬🇧 English (`en` - Default)
 * 🇩🇪 Deutsch (`de`)
 * 🇫🇷 Français (`fr`)
 * 🇫🇮 Suomi (`fi`)
 * 🇷🇺 Русский (`ru`)
 * 🇬🇪 ქართული (`ka`)
+* 🇬🇷 Ελληνικά (`el`)
 
 ---
 
@@ -180,7 +181,7 @@ All commits are checked by git pre-commit hooks:
 # Run comprehensive project validation
 python3 scripts/validate_project.py
 
-# Run translation key-parity validator across all 6 locales
+# Run translation key-parity validator across all 7 locales
 python3 scripts/validate_i18n.py
 ```
 

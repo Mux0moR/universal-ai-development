@@ -194,7 +194,7 @@ Autonomous AI application developed under the **Universal AI Development Standar
 ## Quality & Standards
 - **AI Directives**: [\`GEMINI.md\`](./GEMINI.md) and [\`.agents/rules/\`](./.agents/rules/)
 - **Technology Standards**: [\`standards/\`](./standards/)
-- **Multilingual Support**: [\`locales/\`](./locales/) (en, de, fr, fi, ru, ka)
+- **Multilingual Support**: [\`locales/\`](./locales/) (en, de, fr, fi, ru, ka, el - default: en)
 - **Pre-Commit Enforcement**: [\`.pre-commit-config.yaml\`](./.pre-commit-config.yaml)
 
 ## Quick Start

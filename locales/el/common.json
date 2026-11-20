@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Universal AI Development Framework",
+    "description": "Τυποποιημένες ροές εργασίας ανάπτυξης κώδικα AI agent και πύλες ποιότητας"
+  },
+  "common": {
+    "save": "Αποθήκευση",
+    "cancel": "Ακύρωση",
+    "delete": "Διαγραφή",
+    "confirm": "Επιβεβαίωση",
+    "loading": "Φόρτωση...",
+    "language": "Γλώσσα"
+  },
+  "errors": {
+    "notFound": "Ο πόρος δεν βρέθηκε",
+    "unauthorized": "Μη εξουσιοδοτημένη πρόσβαση",
+    "serverError": "Εσωτερικό σφάλμα διακομιστή"
+  }
+}
