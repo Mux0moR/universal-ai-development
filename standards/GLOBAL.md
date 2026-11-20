@@ -24,3 +24,10 @@ A task is considered complete only when:
 4. Relevant unit and integration tests are executed and pass.
 5. All staged changes pass Git pre-commit hooks cleanly.
 6. A concise report in the conversational language is presented to the user.
+
+## 4. Blueprint Evolution & Continuous Improvement
+The framework and its blueprints are designed as **Living Standards** — production-hardened baselines that continuously evolve and absorb real-world engineering feedback without compromising reliability:
+- **Living Standard Principle**: A blueprint represents the verified best practice at a given milestone. It is open to iterative enhancement, modernization of dependencies, improved models, and architectural optimizations.
+- **Backward Compatibility**: Existing templates and generator pipelines (`scripts/create_new_project.sh`) must maintain predictable behavior. Breaking modifications require clear deprecation notes and version increments.
+- **Regression Protection**: Any refinement to blueprints must pass the full verification matrix (validation scripts, test suites across active profiles, and pre-commit hooks).
+- **Milestone Versioning**: Key stages of the standard are anchored using semantic Git tags (e.g. `v1.0.0`), giving teams a fixed reference point while allowing active evolution on `main`.

@@ -8,6 +8,10 @@
 
 Production-grade, multimodal Telegram assistant engineered according to the **Universal AI Development Standard**. Powered by **Google GenAI** (`gemini-3.5-flash-lite`), native multimodal speech perception, **Wiki-First RAG** knowledge retrieval, and an interactive **Knowledge Ops** Telegram administration workflow.
 
+<p align="center">
+  <img src="docs/assets/smart_bot_mockup.jpg" alt="Smart Bot Mockup" width="750">
+</p>
+
 ---
 
 ## Architecture Overview

@@ -194,7 +194,7 @@ pre-commit run --all-files
 
 ---
 
-## 6. Gemini CLI & Google Antigravity Integration
+## 7. Gemini CLI & Google Antigravity Integration
 
 ### Gemini CLI
 - `GEMINI.md` is loaded automatically from the repository root.
@@ -213,5 +213,14 @@ pre-commit run --all-files
 
 ---
 
-## 7. License
+## 8. Living Standard & Blueprint Evolution
+
+The framework operates on a **Living Standard** methodology:
+- **Baseline Anchoring**: Production-ready milestones are anchored via Semantic Git Tags (e.g., `v1.0.0`), guaranteeing reproducible states for deployments and project generators.
+- **Continuous Evolution**: The standard is designed to evolve iteratively — absorbing model advancements (such as Google GenAI SDK updates), performance optimizations, and operational real-world feedback.
+- **Guaranteed Stability**: All modifications to blueprints and core templates must pass the full 3-level quality control gate without breaking generator workflows or existing deployments.
+
+---
+
+## 9. License
 Internal Development Standard. Maintained for production-grade autonomous AI engineering.
