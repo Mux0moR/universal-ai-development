@@ -61,16 +61,19 @@ class DialogMemory:
             await db.commit()
 
     async def get_history(self, user_id: int, limit: int = 10) -> list[dict[str, str]]:
-        """Retrieve the last active conversation turns within TTL."""
+        """Retrieve the last active conversation turns within TTL in chronological order."""
         now = time.time()
         cutoff = now - self.ttl_seconds
         async with aiosqlite.connect(self.db_path) as db:
             async with db.execute(
                 """
-                SELECT role, content FROM dialog_history
-                WHERE user_id = ? AND created_at >= ?
+                SELECT role, content FROM (
+                    SELECT role, content, created_at FROM dialog_history
+                    WHERE user_id = ? AND created_at >= ?
+                    ORDER BY created_at DESC
+                    LIMIT ?
+                )
                 ORDER BY created_at ASC
-                LIMIT ?
                 """,
                 (user_id, cutoff, limit),
             ) as cursor:

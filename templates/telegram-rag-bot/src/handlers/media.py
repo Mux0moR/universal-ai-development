@@ -97,7 +97,7 @@ async def handle_voice_message(
         answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
 
         # Save to dialog memory
-        await dialog_memory.add_turn(user_id, "user", f"[Voice] {transcription}")
+        await dialog_memory.add_turn(user_id, "user", transcription)
         await dialog_memory.add_turn(user_id, "model", answer)
 
         reply_text = t(
@@ -165,7 +165,7 @@ async def handle_video_note_message(
         history = await dialog_memory.get_history(user_id, limit=6)
         answer = await ai_service.generate_rag_answer(transcription, context_chunks, history)
 
-        await dialog_memory.add_turn(user_id, "user", f"[Video Note] {transcription}")
+        await dialog_memory.add_turn(user_id, "user", transcription)
         await dialog_memory.add_turn(user_id, "model", answer)
 
         reply_text = t(
