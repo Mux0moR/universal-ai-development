@@ -75,8 +75,11 @@ All user-facing text is localized across 7 mandatory locales. English is the man
 universal-ai-development/
 │
 ├── GEMINI.md                    # Master AI standard (Gemini CLI & Antigravity)
+├── CLAUDE.md                    # Claude Code & Anthropic guidelines adapter
+├── .cursorrules                 # Cursor AI & Windsurf editor rules
 ├── README.md                    # Framework documentation
 ├── CONTRIBUTING.md              # Contribution guidelines
+├── Makefile                     # Developer CLI workflow orchestrator
 ├── .pre-commit-config.yaml      # Git pre-commit configuration
 │
 ├── .agents/
@@ -113,11 +116,13 @@ universal-ai-development/
 ├── scripts/
 │   ├── install_hooks.sh         # One-step Git & pre-commit setup script
 │   ├── validate_i18n.py         # 7-locale key consistency validator (English default)
-│   ├── security_check.py        # Secret leak & TLS/RLS vulnerability scanner
+│   ├── sync_i18n.py             # Automated i18n synchronization across 7 locales
+│   ├── security_check.py        # Secret leak, TLS & Docker non-root scanner
 │   ├── validate_n8n.py          # n8n workflow JSON validator
 │   └── validate_project.py      # Master project profile orchestrator
 │
 ├── .github/
+│   ├── copilot-instructions.md  # GitHub Copilot agent directives
 │   └── workflows/
 │       ├── quality.yml          # Pre-commit & i18n CI gate
 │       ├── security.yml         # Security & secret scan CI gate
@@ -175,11 +180,24 @@ This script:
 3. Installs Git pre-commit hooks.
 4. Executes the validation suite across active profiles.
 
-### 2. Manual Verification
-You can execute individual or master validation suites at any time:
+### 2. Developer Workflow via Makefile
+Common engineering commands are centralized via `Makefile`:
+```bash
+make validate       # Run master project quality gate across active profiles
+make validate-i18n  # Validate translation consistency across all 7 locales
+make sync-i18n      # Automatically synchronize missing keys from en/common.json
+make security       # Scan for secret leaks, TLS bypasses, and Docker non-root
+make test           # Execute pytest unit test suite
+make setup          # Reinstall Git hooks and run profile validation
+```
+
+You can also execute individual scripts directly:
 ```bash
 # Validate translation consistency across all 7 locales (English default)
 python3 scripts/validate_i18n.py
+
+# Synchronize missing translation keys across all 7 locales
+python3 scripts/sync_i18n.py
 
 # Scan for secret leaks and security anti-patterns
 python3 scripts/security_check.py
@@ -196,22 +214,22 @@ pre-commit run --all-files
 
 ---
 
-## 7. Gemini CLI & Google Antigravity Integration
+## 7. Universal AI Agents Integration
 
-### Gemini CLI
+This repository is designed to be agent-agnostic:
+
+### Gemini CLI & Google Antigravity
 - `GEMINI.md` is loaded automatically from the repository root.
-- Inspect loaded instructions:
-  ```bash
-  /memory show
-  ```
-- Reload instructions after updates:
-  ```bash
-  /memory reload
-  ```
+- Antigravity detects specialized workspace rules in `.agents/rules/` and `standards/`.
 
-### Google Antigravity
-- Antigravity detects `GEMINI.md` alongside specialized workspace rules in `.agents/rules/`.
-- Technology standards in `standards/` are indexed and referenced dynamically according to `config/project-profile.json`.
+### Claude Code (Anthropic)
+- `CLAUDE.md` provides direct instructions, project guidelines, and key developer commands.
+
+### Cursor AI & Windsurf
+- `.cursorrules` provides immediate editor context, boundary rules, and DoD requirements.
+
+### GitHub Copilot
+- `.github/copilot-instructions.md` guides Copilot chat and code completions.
 
 ---
 

@@ -7,6 +7,8 @@ Detects:
 3. Disabled TLS/SSL verification (verify=False, NODE_TLS_REJECT_UNAUTHORIZED=0) in source code.
 4. Leaked Supabase service_role keys in client/frontend files.
 5. Insecure Supabase/Postgres migrations (missing ENABLE ROW LEVEL SECURITY).
+6. Committed environment secret files (.env, .env.local, .env.prod) except .env.example/.template.
+7. Insecure Dockerfiles running as root or lacking unprivileged USER in final stage.
 """
 
 from __future__ import annotations
@@ -72,6 +74,16 @@ def is_ignored(path: Path) -> bool:
 
 def scan_file(path: Path) -> list[str]:
     violations: list[str] = []
+
+    # 0. Check for committed environment secrets (.env files)
+    if path.name.startswith(".env"):
+        allowed_env_suffixes = {".example", ".sample", ".template", ".dist"}
+        lower_name = path.name.lower()
+        if lower_name == ".env" or not any(lower_name.endswith(suffix) for suffix in allowed_env_suffixes):
+            violations.append(
+                f"Committed environment secrets file detected: {path} (only .env.example / .env.template allowed)"
+            )
+
     try:
         content = path.read_text(encoding="utf-8", errors="ignore")
     except Exception as err:
@@ -119,6 +131,29 @@ def scan_file(path: Path) -> list[str]:
                 violations.append(
                     f"SQL Migration {path}: Table '{clean_table}' created without 'ENABLE ROW LEVEL SECURITY'"
                 )
+
+    # 6. Check Dockerfile for non-root execution in final stage
+    if path.name == "Dockerfile" or path.name.startswith("Dockerfile.") or path.suffix.lower() == ".dockerfile":
+        from_matches = list(re.finditer(r"^\s*FROM\s+", content, re.MULTILINE | re.IGNORECASE))
+        if from_matches:
+            final_stage = content[from_matches[-1].start():]
+            uncommented_lines = [
+                line.strip() for line in final_stage.splitlines() if not line.strip().startswith("#")
+            ]
+            user_directives = [
+                line for line in uncommented_lines if re.match(r"^USER\s+", line, re.IGNORECASE)
+            ]
+            if not user_directives:
+                violations.append(
+                    f"Insecure Dockerfile {path}: Final stage lacks unprivileged USER directive (standards/DOCKER.md)"
+                )
+            else:
+                last_user = user_directives[-1]
+                user_val = re.sub(r"^USER\s+", "", last_user, flags=re.IGNORECASE).strip().lower()
+                if user_val in ("root", "0", "0:0"):
+                    violations.append(
+                        f"Insecure Dockerfile {path}: Final stage explicitly runs as root ('{last_user}')"
+                    )
 
     return violations
 

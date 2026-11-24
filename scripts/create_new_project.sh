@@ -15,6 +15,7 @@ PROJECT_NAME=""
 TARGET_DIR=""
 PROFILES="python,docker"
 TEMPLATE="blank"
+CREATE_VENV=false
 
 print_usage() {
     cat <<EOF
@@ -27,14 +28,15 @@ Options:
                         Available: python, typescript, docker, n8n, supabase
   -m, --template NAME   Production blueprint preset (default: blank)
                         Available: blank, telegram-rag-bot
+  -v, --venv            Create isolated Python virtual environment (.venv) and install dependencies
   -h, --help            Show this help message and exit
 
 Examples:
   # Scaffold standard blank project
   $(basename "$0") --name my_project --target /path/to/my_project --profiles python,docker
 
-  # Scaffold full production-ready Wiki-first RAG Telegram bot
-  $(basename "$0") --name clinic_bot --target /path/to/clinic_bot --template telegram-rag-bot
+  # Scaffold full production-ready Wiki-first RAG Telegram bot with .venv
+  $(basename "$0") --name clinic_bot --target /path/to/clinic_bot --template telegram-rag-bot --venv
 EOF
 }
 
@@ -56,6 +58,10 @@ while [[ $# -gt 0 ]]; do
         -m|--template)
             TEMPLATE="$2"
             shift 2
+            ;;
+        -v|--venv)
+            CREATE_VENV=true
+            shift 1
             ;;
         -h|--help)
             print_usage
@@ -91,9 +97,12 @@ TARGET_DIR="$(cd "${TARGET_DIR}" && pwd)"
 echo "▶ Copying standard core files..."
 # Copy root configurations
 cp "${TEMPLATE_ROOT}/GEMINI.md" "${TARGET_DIR}/"
+cp "${TEMPLATE_ROOT}/CLAUDE.md" "${TARGET_DIR}/"
+cp "${TEMPLATE_ROOT}/.cursorrules" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/CONTRIBUTING.md" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/.gitignore" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/.pre-commit-config.yaml" "${TARGET_DIR}/"
+cp "${TEMPLATE_ROOT}/Makefile" "${TARGET_DIR}/"
 
 # Copy directories
 mkdir -p "${TARGET_DIR}/.agents" "${TARGET_DIR}/.gemini" "${TARGET_DIR}/standards" "${TARGET_DIR}/config" "${TARGET_DIR}/scripts" "${TARGET_DIR}/locales" "${TARGET_DIR}/.github"
@@ -136,7 +145,8 @@ cat <<EOF > "${TARGET_DIR}/config/project-profile.json"
       "fr",
       "fi",
       "ru",
-      "ka"
+      "ka",
+      "el"
     ],
     "policyFile": "config/i18n-policy.json"
   },
@@ -173,6 +183,12 @@ if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then
     cp "${TEMPLATE_SRC}/requirements.txt" "${TARGET_DIR}/"
     cp "${TEMPLATE_SRC}/.env.example" "${TARGET_DIR}/"
     cp "${TEMPLATE_SRC}/README.md" "${TARGET_DIR}/"
+    if [[ -f "${TEMPLATE_SRC}/README_RU.md" ]]; then
+        cp "${TEMPLATE_SRC}/README_RU.md" "${TARGET_DIR}/"
+    fi
+    if [[ -f "${TEMPLATE_SRC}/Makefile" ]]; then
+        cp "${TEMPLATE_SRC}/Makefile" "${TARGET_DIR}/"
+    fi
 
     mkdir -p "${TARGET_DIR}/storage"
 
@@ -218,6 +234,17 @@ echo "▶ Initializing Git repository and activating pre-commit in destination..
     cd "${TARGET_DIR}"
     ./scripts/install_hooks.sh
 )
+
+if [[ "${CREATE_VENV}" == true ]]; then
+    echo "▶ Initializing Python virtual environment in .venv..."
+    python3 -m venv "${TARGET_DIR}/.venv"
+    if [[ -f "${TARGET_DIR}/requirements.txt" ]]; then
+        echo "▶ Installing dependencies from requirements.txt into .venv..."
+        "${TARGET_DIR}/.venv/bin/pip" install --upgrade pip --quiet
+        "${TARGET_DIR}/.venv/bin/pip" install -r "${TARGET_DIR}/requirements.txt" --quiet
+    fi
+    echo "✓ Python virtual environment ready at: ${TARGET_DIR}/.venv"
+fi
 
 echo "================================================================="
 echo "✓ Successfully scaffolded project '${PROJECT_NAME}' at:"

@@ -21,7 +21,8 @@ repos:
         entry: python3 scripts/security_check.py
         language: system
         pass_filenames: true
-        types_or: [python, javascript, ts, tsx, shell, sql, json, yaml]
+        types: [file]
+        exclude: ^.*\.(jpg|jpeg|png|gif|ico|webp|svg|woff|woff2|ttf|eot|mp4|webm|ogg|mp3|sqlite3|tar\.gz|zip)$
 
       - id: i18n-consistency
         name: Validate Multilingual Translations (7 Locales)
