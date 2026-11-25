@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import py_compile
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,14 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "project-profile.json"
+VERSION_FILE = ROOT / "VERSION"
+CHANGELOG_FILE = ROOT / "CHANGELOG.md"
+
+SEMVER_PATTERN = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+)
 
 
 def load_profile() -> dict[str, Any]:
@@ -59,6 +68,37 @@ def check_python_syntax() -> list[str]:
     return errors
 
 
+def check_semver_parity(profile: dict[str, Any]) -> list[str]:
+    """Verify VERSION, config/project-profile.json['version'], and CHANGELOG.md match SemVer."""
+    errors: list[str] = []
+
+    if not VERSION_FILE.is_file():
+        errors.append("Missing root VERSION file (SemVer source of truth).")
+        return errors
+
+    version_str = VERSION_FILE.read_text(encoding="utf-8").strip()
+    if not SEMVER_PATTERN.match(version_str):
+        errors.append(f"Invalid SemVer format in VERSION: '{version_str}' (expected X.Y.Z).")
+        return errors
+
+    profile_version = profile.get("version")
+    if not profile_version:
+        errors.append("Missing 'version' field in config/project-profile.json.")
+    elif profile_version != version_str:
+        errors.append(
+            f"Version drift: VERSION='{version_str}' != project-profile.json='{profile_version}'."
+        )
+
+    if CHANGELOG_FILE.is_file():
+        changelog_text = CHANGELOG_FILE.read_text(encoding="utf-8")
+        if f"## [{version_str}]" not in changelog_text:
+            errors.append(
+                f"CHANGELOG.md is missing release section header '## [{version_str}]'."
+            )
+
+    return errors
+
+
 def validate_project() -> bool:
     profile = load_profile()
     active_profiles = profile.get("profiles", [])
@@ -69,6 +109,16 @@ def validate_project() -> bool:
     print(f"   Active profiles: {', '.join(active_profiles)}\n")
 
     overall_success = True
+
+    # 0. Semantic Versioning parity check
+    print("▶️  Checking SemVer parity (VERSION / profile / CHANGELOG)...")
+    semver_errors = check_semver_parity(profile)
+    if semver_errors:
+        for err in semver_errors:
+            print(f"  • {err}", file=sys.stderr)
+        overall_success = False
+    else:
+        print(f"✅ SemVer parity check passed (v{VERSION_FILE.read_text(encoding='utf-8').strip()}).")
 
     # 1. Localization check
     if localization.get("enabled", True):

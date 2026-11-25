@@ -281,3 +281,4 @@ Before implementing changes, the agent must check active profiles and adhere to 
 - `standards/N8N.md`: Automation workflow standards (JSON validation, secret isolation, idempotency).
 - `standards/SUPABASE.md`: Database standards (migrations, mandatory RLS, index optimization).
 - `standards/GIT.md`: Git branching, conventional commits, and pre-commit gate policies.
+- `standards/VERSIONING.md`: Strict Semantic Versioning (SemVer 2.0.0) and release lifecycle policies.

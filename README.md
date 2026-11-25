@@ -78,9 +78,11 @@ universal-ai-development/
 ├── CLAUDE.md                    # Claude Code & Anthropic guidelines adapter
 ├── .cursorrules                 # Cursor AI & Windsurf editor rules
 ├── README.md                    # Framework documentation
+├── CHANGELOG.md                 # SemVer release history
+├── VERSION                      # Current framework SemVer (X.Y.Z)
 ├── CONTRIBUTING.md              # Contribution guidelines
 ├── Makefile                     # Developer CLI workflow orchestrator
-├── .pre-commit-config.yaml      # Git pre-commit configuration
+├── .pre-commit-config.yaml      # Git pre-commit & commit-msg configuration
 │
 ├── .agents/
 │   └── rules/
@@ -98,7 +100,8 @@ universal-ai-development/
 │   ├── DOCKER.md                # Docker, Compose & Container hardening
 │   ├── N8N.md                   # n8n workflow standards & idempotency
 │   ├── SUPABASE.md              # PostgreSQL migrations & RLS policies
-│   └── GIT.md                   # Conventional Commits & branching
+│   ├── GIT.md                   # Conventional Commits & branching
+│   └── VERSIONING.md            # Strict SemVer 2.0.0 policy & release gates
 │
 ├── config/
 │   ├── i18n-policy.json         # Localization policy configuration
@@ -119,7 +122,9 @@ universal-ai-development/
 │   ├── sync_i18n.py             # Automated i18n synchronization across 7 locales
 │   ├── security_check.py        # Secret leak, TLS & Docker non-root scanner
 │   ├── validate_n8n.py          # n8n workflow JSON validator
-│   └── validate_project.py      # Master project profile orchestrator
+│   ├── validate_project.py      # Master project profile & SemVer orchestrator
+│   ├── check_commit_msg.py      # Conventional Commits hook validator
+│   └── bump_version.py          # Automated SemVer & CHANGELOG.md bumper
 │
 ├── .github/
 │   ├── copilot-instructions.md  # GitHub Copilot agent directives
@@ -188,6 +193,8 @@ make validate-i18n  # Validate translation consistency across all 7 locales
 make sync-i18n      # Automatically synchronize missing keys from en/common.json
 make security       # Scan for secret leaks, TLS bypasses, and Docker non-root
 make test           # Execute pytest unit test suite
+make version        # Show current VERSION and latest Git tag
+make release-check  # Preview next SemVer bump and changelog notes
 make setup          # Reinstall Git hooks and run profile validation
 ```
 
@@ -233,12 +240,13 @@ This repository is designed to be agent-agnostic:
 
 ---
 
-## 8. Living Standard & Blueprint Evolution
+## 8. Living Standard & Semantic Versioning (SemVer)
 
-The framework operates on a **Living Standard** methodology:
-- **Baseline Anchoring**: Production-ready milestones are anchored via Semantic Git Tags (e.g., `v1.0.0`), guaranteeing reproducible states for deployments and project generators.
-- **Continuous Evolution**: The standard is designed to evolve iteratively — absorbing model advancements (such as Google GenAI SDK updates), performance optimizations, and operational real-world feedback.
-- **Guaranteed Stability**: All modifications to blueprints and core templates must pass the full 3-level quality control gate without breaking generator workflows or existing deployments.
+The framework operates on a **Living Standard** methodology governed by strict [Semantic Versioning 2.0.0](standards/VERSIONING.md):
+- **PATCH (`x.y.Z`)**: Bug fixes in validation scripts, security patches without breaking changes, documentation or translation typo fixes.
+- **MINOR (`x.Y.0`)**: New template blueprints in `templates/`, new profiles in `standards/`, or new interface locales without breaking backward compatibility.
+- **MAJOR (`X.0.0`)**: Breaking architectural rewrites, incompatible `config/project-profile.json` schema changes, or breaking CLI changes in `scripts/create_new_project.sh`.
+- **Automated Enforcement**: Conventional Commits (`commit-msg` hook) drive `scripts/bump_version.py`, keeping `VERSION`, `config/project-profile.json`, `CHANGELOG.md`, and Git tags (`vX.Y.Z`) synchronized.
 
 ---
 

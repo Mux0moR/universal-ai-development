@@ -44,3 +44,10 @@ repos:
         language: system
         pass_filenames: false
         stages: [pre-commit]
+
+      - id: conventional-commit-msg
+        name: Enforce Conventional Commits (SemVer Gate)
+        entry: python3 scripts/check_commit_msg.py
+        language: system
+        stages: [commit-msg]
+        always_run: true

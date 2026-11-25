@@ -115,8 +115,29 @@ cp -r "${TEMPLATE_ROOT}/scripts/." "${TARGET_DIR}/scripts/"
 cp -r "${TEMPLATE_ROOT}/.github/." "${TARGET_DIR}/.github/"
 cp "${TEMPLATE_ROOT}/config/i18n-policy.json" "${TARGET_DIR}/config/"
 
-# Build custom project-profile.json
-echo "▶ Configuring project-profile.json..."
+# Build custom project-profile.json and initialize SemVer files
+echo "▶ Configuring project-profile.json and SemVer baseline..."
+FRAMEWORK_VERSION="1.2.0"
+if [[ -f "${TEMPLATE_ROOT}/VERSION" ]]; then
+    FRAMEWORK_VERSION="$(tr -d '[:space:]' < "${TEMPLATE_ROOT}/VERSION")"
+fi
+TODAY_DATE="$(date +%Y-%m-%d)"
+
+echo "0.1.0" > "${TARGET_DIR}/VERSION"
+cat <<EOF > "${TARGET_DIR}/CHANGELOG.md"
+# Changelog
+
+All notable changes to **${PROJECT_NAME}** are documented in this file.
+Adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - ${TODAY_DATE}
+
+### Added
+- Initial project scaffolded from \`universal-ai-development\` v${FRAMEWORK_VERSION} (template: \`${TEMPLATE}\`).
+EOF
+
 IFS=',' read -r -a PROFILE_ARRAY <<< "${PROFILES}"
 JSON_PROFILES="["
 FIRST=true
@@ -135,6 +156,8 @@ cat <<EOF > "${TARGET_DIR}/config/project-profile.json"
 {
   "\$schema": "https://json-schema.org/draft/2020-12/schema",
   "project": "${PROJECT_NAME}",
+  "version": "0.1.0",
+  "frameworkVersion": "${FRAMEWORK_VERSION}",
   "profiles": ${JSON_PROFILES},
   "localization": {
     "enabled": true,

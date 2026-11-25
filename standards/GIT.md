@@ -10,27 +10,30 @@
   - `docs/<scope>-<description>`
 
 ## 2. Commit Message Standard
-Commit messages MUST follow the Conventional Commits specification in English:
+Commit messages MUST follow the Conventional Commits specification in English and are enforced by the `commit-msg` hook (`scripts/check_commit_msg.py`):
 ```text
-<type>(<scope>): <short imperative description>
+<type>(<scope>)[!]: <short imperative description>
 
 [optional body explaining context, why this change was made]
 
-[optional footer(s) e.g. Closes #123]
+[optional footer(s) e.g. BREAKING CHANGE: <migration notes>, Closes #123]
 ```
 
-### Allowed Types
-- `feat`: A new user-facing or API feature.
-- `fix`: A bug fix.
-- `refactor`: Code change that neither fixes a bug nor adds a feature.
-- `security`: Security patches, permission hardening, vulnerability remediation.
-- `docs`: Documentation updates only.
-- `test`: Adding or modifying tests.
-- `chore`: Build tooling, dependency bumps, configuration updates.
-- `i18n`: Translation dictionaries or localization framework adjustments.
+### Allowed Types & SemVer Mapping
+- `feat`: A new user-facing feature, blueprint, profile, or locale (`MINOR` bump).
+- `fix`: A bug fix (`PATCH` bump).
+- `refactor`: Code change that neither fixes a bug nor adds a feature (`PATCH` bump).
+- `security`: Security patches, permission hardening, vulnerability remediation (`PATCH` bump).
+- `docs`: Documentation updates only (`PATCH` bump).
+- `test`: Adding or modifying tests (`PATCH` bump).
+- `chore`: Build tooling, dependency bumps, configuration updates, releases (`PATCH` bump).
+- `i18n`: Translation dictionaries or localization framework adjustments (`PATCH` bump).
+- `build` / `ci`: Build system or CI/CD pipeline changes (`PATCH` bump).
+
+Add `!` before `:` (e.g. `feat(generator)!: ...`) or a `BREAKING CHANGE:` footer to trigger a `MAJOR` version bump. See `standards/VERSIONING.md` for full SemVer rules.
 
 ## 3. Strict Pre-Commit Gate Policy
-- All commits are verified locally by `.pre-commit-config.yaml`.
+- All commits and commit messages are verified locally by `.pre-commit-config.yaml` (`pre-commit` and `commit-msg` stages).
 - The flag `--no-verify` is strictly banned in all agent operations.
 - If a pre-commit check fails, inspect the diagnostic output, fix the underlying defect, and re-run.
 

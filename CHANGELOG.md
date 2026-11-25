@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to the **Universal AI Development Framework** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project strictly adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
+
+## [Unreleased]
+
+## [1.2.0] - 2026-11-25
+
+### Added
+- Strict Semantic Versioning (`SemVer 2.0.0`) governance specification in `standards/VERSIONING.md`.
+- `VERSION` file and `CHANGELOG.md` as authoritative version sources of truth.
+- `version` metadata field in `config/project-profile.json` and `frameworkVersion` tracking in scaffolded projects (`scripts/create_new_project.sh`).
+- `scripts/check_commit_msg.py` Conventional Commits validator wired as a `commit-msg` hook in `.pre-commit-config.yaml`.
+- `scripts/bump_version.py` CLI tool for deterministic `patch` / `minor` / `major` and `--auto` SemVer increments with automated `CHANGELOG.md` generation.
+- `Makefile` targets: `version`, `release-check`, `bump-patch`, `bump-minor`, `bump-major`.
+- `.github/workflows/release.yml` automated tag verification and GitHub Release workflow.
+- Root test suite in `tests/test_versioning.py` covering SemVer parsing, commit validation, version bumping, and project parity checks.
+
+### Changed
+- `scripts/validate_project.py` now enforces strict SemVer syntax and parity across `VERSION`, `config/project-profile.json`, and `CHANGELOG.md`.
+- Updated `standards/GIT.md`, `standards/GLOBAL.md`, `GEMINI.md`, `CONTRIBUTING.md`, and `README.md` with SemVer lifecycle policies (and fixed outdated 6-locale reference in `CONTRIBUTING.md`).
+
+## [1.1.0] - 2026-11-24
+
+### Added
+- Greek interface language (`el` / `EL` / `🇬🇷 Ελληνικά`) across framework policies, dictionaries, `telegram-rag-bot`, and scaffolder (scaling to 7 synchronized locales with `en` as mandatory default).
+- `scripts/sync_i18n.py` utility for automated 7-locale key synchronization from `locales/en`.
+- Cross-agent compatibility adapters: `CLAUDE.md`, `.cursorrules`, and `.github/copilot-instructions.md`.
+- Root `Makefile` and `-v` / `--venv` option in `scripts/create_new_project.sh`.
+- Interactive inline main menu (`/start`, `/help`, `/lang`, `/clear`, `/id`) and Telegram command registration (`setup_bot_commands`) in `telegram-rag-bot`.
+- Server update script `deploy/update.sh`, `Makefile`, and `README_RU.md` in `telegram-rag-bot`.
+
+### Security
+- XML boundary delimitation (`<wiki_context>`, `<dialog_history>`, `<user_query>`) and anti-jailbreak safety settings in `telegram-rag-bot` `AIService`.
+- Enhanced `scripts/security_check.py` to block accidental `.env` commits and enforce non-root `USER` in Dockerfiles.
+
+### Fixed
+- Sliding window dialog continuity in `telegram-rag-bot` (avoiding repeated greetings and preserving voice/video note context).
+- Docker `pip install` timeout and retry resilience in `telegram-rag-bot`.
+
+## [1.0.0] - 2026-11-20
+
+### Added
+- Initial Universal AI Development Framework (`GEMINI.md`, `.agents/rules/*`, `standards/*`, `config/project-profile.json`, `config/i18n-policy.json`).
+- Automated quality gates (`validate_project.py`, `validate_i18n.py`, `security_check.py`, `validate_n8n.py`, pre-commit hooks, GitHub Actions).
+- Project scaffolder `scripts/create_new_project.sh` and production `telegram-rag-bot` blueprint with B2B 4-contour handover package and VPS deployment runbook.
+- Living Standard & Blueprint Evolution policy with visual mockups.

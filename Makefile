@@ -1,4 +1,4 @@
-.PHONY: help setup validate validate-i18n sync-i18n security test clean
+.PHONY: help setup validate validate-i18n sync-i18n security test version release-check bump-patch bump-minor bump-major clean
 
 PYTHON ?= python3
 
@@ -13,6 +13,11 @@ help:
 	@echo "  sync-i18n      Synchronize missing keys from en/common.json across locales"
 	@echo "  security       Run automated security, secret leak, and Docker scanner"
 	@echo "  test           Execute pytest unit test suites"
+	@echo "  version        Show current SemVer VERSION and latest Git tag"
+	@echo "  release-check  Dry-run auto SemVer bump and CHANGELOG preview"
+	@echo "  bump-patch     Increment PATCH version (x.y.Z)"
+	@echo "  bump-minor     Increment MINOR version (x.Y.0)"
+	@echo "  bump-major     Increment MAJOR version (X.0.0)"
 	@echo "  clean          Remove temporary caches, build artifacts, and pycache"
 
 setup:
@@ -31,7 +36,23 @@ security:
 	@$(PYTHON) scripts/security_check.py
 
 test:
-	@pytest -v templates/telegram-rag-bot/tests
+	@pytest -v tests/ templates/telegram-rag-bot/tests
+
+version:
+	@echo "Current VERSION: $$(cat VERSION)"
+	@echo "Latest Git Tag:  $$(git describe --tags --abbrev=0 2>/dev/null || echo 'none')"
+
+release-check:
+	@$(PYTHON) scripts/bump_version.py --auto --dry-run
+
+bump-patch:
+	@$(PYTHON) scripts/bump_version.py patch
+
+bump-minor:
+	@$(PYTHON) scripts/bump_version.py minor
+
+bump-major:
+	@$(PYTHON) scripts/bump_version.py major
 
 clean:
 	@find . -type d -name "__pycache__" -exec rm -rf {} +
