@@ -8,6 +8,14 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-25
+
+### Added
+- **privacy**: add multi-jurisdiction Privacy-by-Design compliance (GDPR, UK GDPR, ePrivacy, CCPA, 152-FZ)
+
+### Changed
+- **manual**: add EN/RU developer manuals, interactive make guide, and drift tests
+
 ## [1.2.1] - 2026-11-25
 
 ### Fixed
