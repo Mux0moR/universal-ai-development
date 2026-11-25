@@ -19,15 +19,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Test Tooling
+      - name: Install Test & Blueprint Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pytest-asyncio pytest-cov || true
+          pip install pytest pytest-asyncio pytest-cov
+          if [ -f "requirements.txt" ]; then
+            pip install -r requirements.txt
+          fi
+          if [ -f "templates/telegram-rag-bot/requirements.txt" ]; then
+            pip install -r templates/telegram-rag-bot/requirements.txt
+          fi
 
       - name: Run Pytest
         run: |
           if [ -d "tests" ]; then
-            pytest -v
-          else
-            echo "No tests directory found. Skipping."
+            pytest -v tests/
+          fi
+          if [ -d "templates/telegram-rag-bot/tests" ]; then
+            pytest -v templates/telegram-rag-bot/tests
           fi
