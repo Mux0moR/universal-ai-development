@@ -126,6 +126,9 @@ pre-commit run --all-files
 - `PII_REDACT_LOGS=true` автоматически маскирует email, телефоны, карты, IP и токены в логах и алертах админу (`src/utils/pii_sanitizer.py`).
 - `/export_data` выгружает данные пользователя в JSON (`my_data_<user_id>.json`), `/forget` удаляет историю, `/privacy` выводит политику и сроки хранения.
 
+### Платежный контур (`templates/payments/` и `standards/PAYMENTS.md`):
+- Для приема оплаты (Telegram Stars `XTR`, Stripe/Paddle MoR, ЮKassa 54-ФЗ) используй `Money.amount_minor` (целые копейки/центы без `float`), двухфазный `PaymentLedger` и `verify_hmac_sha256_signature` по сырым байтам вебхука.
+
 ---
 
 ## 5. Сценарий 5: Версионирование и выпуск релизов (SemVer)

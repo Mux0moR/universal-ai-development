@@ -103,10 +103,13 @@ universal-ai-development/
 │   ├── N8N.md                   # n8n workflow standards & idempotency
 │   ├── SUPABASE.md              # PostgreSQL migrations & RLS policies
 │   ├── GIT.md                   # Conventional Commits & branching
-│   └── VERSIONING.md            # Strict SemVer 2.0.0 policy & release gates
+│   ├── VERSIONING.md            # Strict SemVer 2.0.0 policy & release gates
+│   ├── PRIVACY.md               # Multi-jurisdiction GDPR/CCPA/152-FZ controls
+│   └── PAYMENTS.md              # Provider-agnostic payment & ledger standards
 │
 ├── config/
 │   ├── i18n-policy.json         # Localization policy configuration
+│   ├── privacy-policy.json      # Multi-jurisdiction privacy baseline
 │   └── project-profile.json     # Active technology profile selector
 │
 ├── locales/                     # Centralized localization dictionaries
@@ -123,6 +126,7 @@ universal-ai-development/
 │   ├── validate_i18n.py         # 7-locale key consistency validator (English default)
 │   ├── sync_i18n.py             # Automated i18n synchronization across 7 locales
 │   ├── security_check.py        # Secret leak, TLS & Docker non-root scanner
+│   ├── validate_privacy.py      # Multi-jurisdiction privacy & cookie validator
 │   ├── validate_n8n.py          # n8n workflow JSON validator
 │   ├── validate_project.py      # Master project profile & SemVer orchestrator
 │   ├── check_commit_msg.py      # Conventional Commits hook validator
@@ -143,7 +147,9 @@ universal-ai-development/
 └── templates/
     ├── fullstack/               # FastAPI + React scaffolding
     ├── automation/              # n8n + Docker + Supabase scaffolding
-    └── ai-agent/                # Google GenAI SDK agent scaffolding
+    ├── ai-agent/                # Google GenAI SDK agent scaffolding
+    ├── payments/                # Idempotent multi-provider payment ledger & HMAC verifier
+    └── privacy/                 # RoPA & Subprocessor legal handover template
 ```
 
 ---

@@ -283,3 +283,4 @@ Before implementing changes, the agent must check active profiles and adhere to 
 - `standards/GIT.md`: Git branching, conventional commits, and pre-commit gate policies.
 - `standards/VERSIONING.md`: Strict Semantic Versioning (SemVer 2.0.0) and release lifecycle policies.
 - `standards/PRIVACY.md`: Multi-jurisdiction Privacy-by-Design controls (EU GDPR, ePrivacy, UK GDPR, US CCPA/CPRA, 152-FZ) governed by `config/privacy-policy.json`.
+- `standards/PAYMENTS.md`: Provider-agnostic Payment Layer rules (minor-unit integers, Two-Phase Intent ledger, HMAC webhook verification, SAQ A, 54-FZ/VAT).

@@ -126,6 +126,9 @@ pre-commit run --all-files
 - `PII_REDACT_LOGS=true` masks emails, phones, cards, IPs, and tokens in logs and admin crash alerts (`src/utils/pii_sanitizer.py`).
 - `/export_data` exports user turns in portable JSON (`my_data_<user_id>.json`); `/forget` erases history; `/privacy` shows localized retention & rights.
 
+### Payment Integration (`templates/payments/` & `standards/PAYMENTS.md`)
+- Use integer minor units (`Money.amount_minor`), Two-Phase `PaymentLedger`, and raw-body `verify_hmac_sha256_signature` for Stripe, Paddle MoR, YooKassa, or Telegram Stars (`XTR`).
+
 ---
 
 ## 5. Scenario: Semantic Versioning & Releases (SemVer 2.0.0)
