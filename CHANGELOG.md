@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-25
+
+### Fixed
+- **ci**: install blueprint dependencies in tests.yml and fix tag glob in release.yml
+
 ## [1.2.0] - 2026-11-25
 
 ### Added
