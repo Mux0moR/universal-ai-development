@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-25
+
+### Added
+- **payments**: add provider-agnostic Payment Layer standard, idempotent ledger, and secret scan
+
 ## [1.3.0] - 2026-11-25
 
 ### Added
