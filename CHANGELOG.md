@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-11-25
+
+### Fixed
+- **ci**: install payment dependencies before running root tests in release workflow
+
 ## [1.4.0] - 2026-11-25
 
 ### Added
