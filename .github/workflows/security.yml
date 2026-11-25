@@ -22,3 +22,6 @@ jobs:
 
       - name: Run Secret & Security Scanner
         run: python3 scripts/security_check.py
+
+      - name: Run Multi-Jurisdiction Privacy Validator
+        run: python3 scripts/validate_privacy.py

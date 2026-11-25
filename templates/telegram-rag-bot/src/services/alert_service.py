@@ -8,6 +8,7 @@ from typing import Any
 from aiogram import Bot
 
 from src.config import Settings
+from src.utils.pii_sanitizer import mask_pii
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,8 @@ async def send_admin_alert(
         return False
 
     emoji = LEVEL_EMOJIS.get(level.upper(), "📢")
-    formatted_message = f"{emoji} *{title}*\n\n{text}"
+    safe_text = mask_pii(text) if settings.pii_redact_logs else text
+    formatted_message = f"{emoji} *{title}*\n\n{safe_text}"
 
     try:
         await bot.send_message(

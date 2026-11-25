@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import time
 from pathlib import Path
+from typing import Any
 
 import aiosqlite
 
@@ -85,3 +87,28 @@ class DialogMemory:
         async with aiosqlite.connect(self.db_path) as db:
             await db.execute("DELETE FROM dialog_history WHERE user_id = ?", (user_id,))
             await db.commit()
+
+    async def export_user_data(self, user_id: int) -> list[dict[str, Any]]:
+        """Export all stored active conversation turns for DSAR portability (GDPR/CCPA)."""
+        now = time.time()
+        cutoff = now - self.ttl_seconds
+        async with aiosqlite.connect(self.db_path) as db:
+            async with db.execute(
+                """
+                SELECT role, content, created_at FROM dialog_history
+                WHERE user_id = ? AND created_at >= ?
+                ORDER BY created_at ASC
+                """,
+                (user_id, cutoff),
+            ) as cursor:
+                rows = await cursor.fetchall()
+                return [
+                    {
+                        "role": r[0],
+                        "content": r[1],
+                        "created_at_utc": dt.datetime.fromtimestamp(
+                            r[2], tz=dt.timezone.utc
+                        ).isoformat(),
+                    }
+                    for r in rows
+                ]

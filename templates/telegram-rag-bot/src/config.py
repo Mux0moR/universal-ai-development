@@ -113,6 +113,21 @@ class Settings(BaseSettings):
         validation_alias="MEMORY_TTL_SECONDS",
         description="Sliding window dialog memory TTL in seconds (2 hours default)",
     )
+    pii_redact_logs: bool = Field(
+        default=True,
+        validation_alias="PII_REDACT_LOGS",
+        description="Mask PII patterns in application logs and admin alerts",
+    )
+    pii_redact_before_llm: bool = Field(
+        default=False,
+        validation_alias="PII_REDACT_BEFORE_LLM",
+        description="Mask PII patterns in user queries before sending to LLM",
+    )
+    audit_log_retention_days: int = Field(
+        default=365,
+        validation_alias="AUDIT_LOG_RETENTION_DAYS",
+        description="Maximum retention period in days for audit log entries",
+    )
     default_locale: str = Field(
         default="en",
         validation_alias="DEFAULT_LOCALE",

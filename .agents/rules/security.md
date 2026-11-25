@@ -14,9 +14,9 @@ Mandatory security guardrails for all AI agent actions across backend, frontend,
    - Never disable TLS/SSL verification (e.g. `verify=False`, `--insecure`, `NODE_TLS_REJECT_UNAUTHORIZED=0`).
    - All inter-service communications must be authenticated and encrypted.
 
-3. **Data Protection & PII Sanitization**:
-   - Strip and mask Personally Identifiable Information (PII) before logging or sending data to external AI models.
-   - Comply with data privacy architectures (sanitization, minimization, secure storage).
+3. **Data Protection, Privacy-by-Design & PII Sanitization**:
+   - Strip and mask Personally Identifiable Information (PII) before logging or sending alerts/telemetry.
+   - Adhere strictly to `standards/PRIVACY.md` and `config/privacy-policy.json` (EU GDPR & ePrivacy, UK GDPR, US CCPA/CPRA, 152-FZ): Opt-In consent, `Sec-GPC: 1` support, DSAR JSON export & erasure, bounded retention TTLs, and documented subprocessors.
 
 4. **Database & Row Level Security (RLS)**:
    - Every Supabase / PostgreSQL table handling user or tenant data MUST have Row Level Security enabled.

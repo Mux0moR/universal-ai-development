@@ -84,3 +84,16 @@ class AuditLogStore:
             ) as cursor:
                 rows = await cursor.fetchall()
                 return [dict(row) for row in rows]
+
+    async def prune_old_logs(self, retention_days: int = 365) -> int:
+        """Delete audit log entries older than retention_days (storage limitation)."""
+        if retention_days <= 0:
+            return 0
+        cutoff = time.time() - (retention_days * 86400)
+        async with aiosqlite.connect(self.db_path) as db:
+            cursor = await db.execute(
+                "DELETE FROM knowledge_audit_log WHERE timestamp < ?",
+                (cutoff,),
+            )
+            await db.commit()
+            return int(cursor.rowcount or 0)

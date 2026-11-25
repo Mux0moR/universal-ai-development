@@ -20,7 +20,10 @@
     "btn_clear": "🗑 Speicher löschen",
     "btn_id": "🔍 Meine ID",
     "btn_admin": "🛠 Admin-Bereich",
-    "btn_docs": "📚 Wiki-Dokumente"
+    "btn_docs": "📚 Wiki-Dokumente",
+    "export_ready": "📦 Ihr Export personenbezogener Daten ({count} Gesprächsbeiträge).",
+    "export_empty": "📭 Für Ihr Konto sind derzeit keine aktiven personenbezogenen Daten oder Gesprächsverläufe gespeichert.",
+    "privacy_notice": "🛡 <b>Datenschutzhinweis</b>\n\n• <b>Gespeicherte Daten</b>: Kurzzeit-Dialogverlauf zu Ihrer Telegram-ID (automatische Löschung nach {hours} Std. TTL).\n• <b>Medien</b>: Sprach- und Videonachrichten werden flüchtig im Arbeitsspeicher ohne dauerhafte Speicherung verarbeitet.\n• <b>Auftragsverarbeiter</b>: Google Gemini API & Telegram Bot API.\n• <b>Ihre Rechte (DSGVO / UK GDPR / CCPA / 152-FZ)</b>:\n  - /export_data - Export Ihrer Daten im JSON-Format\n  - /forget - Vollständige Löschung Ihres Gesprächsverlaufs"
   },
   "common": {
     "save": "Speichern",

@@ -26,6 +26,11 @@
   "quality": {
     "pre_commit": true,
     "tests_required": true,
-    "security_checks": true
+    "security_checks": true,
+    "privacy_checks": true
+  },
+  "privacy": {
+    "enabled": true,
+    "policyFile": "config/privacy-policy.json"
   }
 }

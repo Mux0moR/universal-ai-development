@@ -9,6 +9,7 @@ from google import genai
 from google.genai import types
 
 from src.config import Settings, get_settings
+from src.utils.pii_sanitizer import mask_pii
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,8 @@ class AIService:
             .replace("<user_query>", "")
             .strip()
         )
+        if self.settings.pii_redact_before_llm:
+            sanitized_query = mask_pii(sanitized_query)
 
         if self.is_mock or not self.client:
             citations = ", ".join(c.get("title", "Doc") for c in context_chunks) or "General Knowledge"

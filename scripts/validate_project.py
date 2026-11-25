@@ -134,6 +134,17 @@ def validate_project() -> bool:
             if not run_command([sys.executable, str(security_script)], "Security & secret scan"):
                 overall_success = False
 
+    # 2b. Privacy & data protection compliance check
+    privacy_cfg = profile.get("privacy", {})
+    if quality.get("privacy_checks", True) and privacy_cfg.get("enabled", True):
+        privacy_script = ROOT / "scripts" / "validate_privacy.py"
+        if privacy_script.is_file():
+            if not run_command(
+                [sys.executable, str(privacy_script)],
+                "Multi-jurisdiction privacy compliance check",
+            ):
+                overall_success = False
+
     # 3. Python profile checks
     if "python" in active_profiles:
         print("▶️  Checking Python syntax across codebase...")

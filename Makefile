@@ -1,4 +1,4 @@
-.PHONY: help guide setup validate validate-i18n sync-i18n security test version release-check bump-patch bump-minor bump-major clean
+.PHONY: help guide setup validate validate-i18n sync-i18n security privacy test version release-check bump-patch bump-minor bump-major clean
 
 PYTHON ?= python3
 TOPIC ?= all
@@ -14,6 +14,7 @@ help:
 	@echo "  validate-i18n  Validate i18n translation key parity across all 7 locales"
 	@echo "  sync-i18n      Synchronize missing keys from en/common.json across locales"
 	@echo "  security       Run automated security, secret leak, and Docker scanner"
+	@echo "  privacy        Validate multi-jurisdiction privacy policy & code compliance"
 	@echo "  test           Execute pytest unit test suites"
 	@echo "  version        Show current SemVer VERSION and latest Git tag"
 	@echo "  release-check  Dry-run auto SemVer bump and CHANGELOG preview"
@@ -39,6 +40,9 @@ sync-i18n:
 
 security:
 	@$(PYTHON) scripts/security_check.py
+
+privacy:
+	@$(PYTHON) scripts/validate_privacy.py
 
 test:
 	@pytest -v tests/ templates/telegram-rag-bot/tests

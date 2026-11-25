@@ -100,6 +100,8 @@ def test_setup_bot_commands() -> None:
         assert "help" in cmd_names
         assert "lang" in cmd_names
         assert "clear" in cmd_names
+        assert "export_data" in cmd_names
+        assert "privacy" in cmd_names
         assert "admin" in cmd_names
 
     asyncio.run(run_test())

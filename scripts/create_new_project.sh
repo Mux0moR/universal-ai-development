@@ -16,20 +16,23 @@ TARGET_DIR=""
 PROFILES="python,docker"
 TEMPLATE="blank"
 CREATE_VENV=false
+JURISDICTIONS="EU_GDPR,EPRIVACY,UK_GDPR,US_CCPA_CPRA,RU_152FZ"
 
 print_usage() {
     cat <<EOF
 Usage: $(basename "$0") [OPTIONS]
 
 Options:
-  -n, --name NAME       Project name (required)
-  -t, --target PATH     Target project directory (required)
-  -p, --profiles LIST   Comma-separated active profiles (default: python,docker)
-                        Available: python, typescript, docker, n8n, supabase
-  -m, --template NAME   Production blueprint preset (default: blank)
-                        Available: blank, telegram-rag-bot
-  -v, --venv            Create isolated Python virtual environment (.venv) and install dependencies
-  -h, --help            Show this help message and exit
+  -n, --name NAME           Project name (required)
+  -t, --target PATH         Target project directory (required)
+  -p, --profiles LIST       Comma-separated active profiles (default: python,docker)
+                            Available: python, typescript, docker, n8n, supabase
+  -m, --template NAME       Production blueprint preset (default: blank)
+                            Available: blank, telegram-rag-bot
+  -j, --jurisdictions LIST  Comma-separated privacy regimes (default: all 5)
+                            Available: EU_GDPR, EPRIVACY, UK_GDPR, US_CCPA_CPRA, RU_152FZ, CH_FADP
+  -v, --venv                Create isolated Python virtual environment (.venv) and install dependencies
+  -h, --help                Show this help message and exit
 
 Examples:
   # Scaffold standard blank project
@@ -57,6 +60,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         -m|--template)
             TEMPLATE="$2"
+            shift 2
+            ;;
+        -j|--jurisdictions)
+            JURISDICTIONS="$2"
             shift 2
             ;;
         -v|--venv)
@@ -121,6 +128,19 @@ cp -r "${TEMPLATE_ROOT}/locales/." "${TARGET_DIR}/locales/"
 cp -r "${TEMPLATE_ROOT}/scripts/." "${TARGET_DIR}/scripts/"
 cp -r "${TEMPLATE_ROOT}/.github/." "${TARGET_DIR}/.github/"
 cp "${TEMPLATE_ROOT}/config/i18n-policy.json" "${TARGET_DIR}/config/"
+cp "${TEMPLATE_ROOT}/config/privacy-policy.json" "${TARGET_DIR}/config/"
+
+# Apply custom jurisdictions list to privacy-policy.json
+python3 - "${TARGET_DIR}/config/privacy-policy.json" "${JURISDICTIONS}" <<'PYEOF'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+jurisdictions = [j.strip() for j in sys.argv[2].split(",") if j.strip()]
+data = json.loads(path.read_text(encoding="utf-8"))
+if jurisdictions:
+    data["jurisdictions"] = jurisdictions
+path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+PYEOF
 
 # Build custom project-profile.json and initialize SemVer files
 echo "▶ Configuring project-profile.json and SemVer baseline..."
@@ -183,10 +203,24 @@ cat <<EOF > "${TARGET_DIR}/config/project-profile.json"
   "quality": {
     "pre_commit": true,
     "tests_required": true,
-    "security_checks": true
+    "security_checks": true,
+    "privacy_checks": true
+  },
+  "privacy": {
+    "enabled": true,
+    "policyFile": "config/privacy-policy.json"
   }
 }
 EOF
+
+if [[ -f "${TEMPLATE_ROOT}/templates/privacy/ROPA_AND_SUBPROCESSORS.md" ]]; then
+    if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then
+        mkdir -p "${TARGET_DIR}/handover"
+        cp "${TEMPLATE_ROOT}/templates/privacy/ROPA_AND_SUBPROCESSORS.md" "${TARGET_DIR}/handover/"
+    else
+        cp "${TEMPLATE_ROOT}/templates/privacy/ROPA_AND_SUBPROCESSORS.md" "${TARGET_DIR}/"
+    fi
+fi
 
 # Handle Blueprint Templates
 if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then

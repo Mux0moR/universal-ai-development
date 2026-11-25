@@ -5,10 +5,11 @@ This repository adheres to the **Universal AI Development Standard** defined in 
 ## Core Principles (Mandatory)
 1. **Technical Language**: Exclusively English for code, comments, docstrings, commits, branches, and technical documentation.
 2. **Multilingual Policy (7 Locales)**: User-facing text must be localized in `locales/` (`en`, `de`, `fr`, `fi`, `ru`, `ka`, `el`). English (`en`) is the mandatory default and fallback locale.
-3. **Security Standards**:
+3. **Security & Privacy Standards**:
    - Zero committed secrets (never commit `.env`, only `.env.example`).
    - Containers run as unprivileged `USER` (never `root`).
    - Mandatory Row Level Security (RLS) on Postgres/Supabase tables.
+   - Strict multi-jurisdiction privacy compliance (`standards/PRIVACY.md` & `config/privacy-policy.json`: Opt-In consent, `Sec-GPC: 1`, JSON DSAR export & erasure, PII log redaction, bounded TTLs).
    - Strict input sanitization and path traversal prevention.
 4. **Idempotency & Resilience**: Two-Phase Intent (`IN_FLIGHT` -> `COMMITTED`) and Pre-Flight Reconciliation.
 

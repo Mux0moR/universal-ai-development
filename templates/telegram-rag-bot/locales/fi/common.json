@@ -20,7 +20,10 @@
     "btn_clear": "🗑 Tyhjennä muisti",
     "btn_id": "🔍 Oma ID",
     "btn_admin": "🛠 Ylläpitopaneeli",
-    "btn_docs": "📚 Wiki-asiakirjat"
+    "btn_docs": "📚 Wiki-asiakirjat",
+    "export_ready": "📦 Henkilötietojesi vienti ({count} keskusteluviestiä).",
+    "export_empty": "📭 Tilillesi ei ole tällä hetkellä tallennettuna aktiivisia henkilötietoja tai keskusteluhistoriaa.",
+    "privacy_notice": "🛡 <b>Tietosuojailmoitus</b>\n\n• <b>Tallennetut tiedot</b>: Telegram-tunnukseesi liitetty lyhytaikainen keskusteluhistoria (poistuu automaattisesti {hours} t kuluttua).\n• <b>Media</b>: Ääni- ja videoviestit käsitellään väliaikaisesti muistissa ilman pysyvää tallennusta.\n• <b>Alihankkijat</b>: Google Gemini API & Telegram Bot API.\n• <b>Oikeutesi (GDPR / UK GDPR / CCPA / 152-FZ)</b>:\n  - /export_data - Vie tietosi JSON-muodossa\n  - /forget - Poista keskusteluhistoriasi pysyvästi"
   },
   "common": {
     "save": "Tallenna",

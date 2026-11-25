@@ -20,7 +20,10 @@
     "btn_clear": "🗑 Clear Memory",
     "btn_id": "🔍 My ID",
     "btn_admin": "🛠 Admin Panel",
-    "btn_docs": "📚 Wiki Docs"
+    "btn_docs": "📚 Wiki Docs",
+    "export_ready": "📦 Your personal data export ({count} conversation turns).",
+    "export_empty": "📭 No active personal data or conversation turns are currently stored for your account.",
+    "privacy_notice": "🛡 <b>Privacy & Data Protection Notice</b>\n\n• <b>Stored Data</b>: Short-term dialog turns linked to your Telegram ID (automatically purged after {hours}h TTL).\n• <b>Media</b>: Voice and video notes are processed transiently in memory without persistent disk storage.\n• <b>Subprocessors</b>: Google Gemini API & Telegram Bot API.\n• <b>Your Rights (GDPR / UK GDPR / CCPA / 152-FZ)</b>:\n  - /export_data - Export your stored data in JSON format\n  - /forget - Permanently erase your conversation history"
   },
   "common": {
     "save": "Save",

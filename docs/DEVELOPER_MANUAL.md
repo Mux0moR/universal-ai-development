@@ -115,11 +115,16 @@ Before every commit, `.pre-commit-config.yaml` automatically blocks unsafe chang
 
 ### Manual Validation Commands
 ```bash
-make validate    # Master gate (SemVer + i18n + security + Python syntax + n8n + SQL RLS)
+make validate    # Master gate (SemVer + i18n + security + privacy + Python syntax + n8n + SQL RLS)
 make security    # Security & Dockerfile scanner only
+make privacy     # Multi-jurisdiction privacy compliance check (GDPR, UK GDPR, ePrivacy, CCPA, 152-FZ)
 make test        # Run all pytest suites (root + telegram-rag-bot)
 pre-commit run --all-files
 ```
+
+### Runtime Privacy Primitives (`telegram-rag-bot`)
+- `PII_REDACT_LOGS=true` masks emails, phones, cards, IPs, and tokens in logs and admin crash alerts (`src/utils/pii_sanitizer.py`).
+- `/export_data` exports user turns in portable JSON (`my_data_<user_id>.json`); `/forget` erases history; `/privacy` shows localized retention & rights.
 
 ---
 

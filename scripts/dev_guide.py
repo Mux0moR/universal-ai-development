@@ -104,11 +104,12 @@ def build_sections(c: dict[str, str], project: str, version: str, profiles: list
             f"  {gr}make validate-i18n{rs}\n"
         ),
         "security": (
-            f"{b}{cy}[SECURITY] Quality & Pre-Commit Gates{rs}\n"
-            f"  {gr}make validate{rs}                Master check (SemVer, i18n, security, Python, n8n, SQL RLS)\n"
+            f"{b}{cy}[SECURITY & PRIVACY] Quality & Compliance Gates{rs}\n"
+            f"  {gr}make validate{rs}                Master check (SemVer, i18n, security, privacy, Python, SQL RLS)\n"
             f"  {gr}make security{rs}                Secrets, .env block, TLS bypasses, Dockerfile non-root\n"
+            f"  {gr}make privacy{rs}                 GDPR / UK GDPR / ePrivacy / CCPA / 152-FZ compliance check\n"
             f"  {gr}make setup{rs}                   Install/repair local pre-commit & commit-msg hooks\n"
-            f"  {dm}Rule: Never bypass hooks with --no-verify.{rs}\n"
+            f"  {dm}Rule: Never bypass hooks with --no-verify. Bot rights: /export_data, /forget, /privacy.{rs}\n"
         ),
         "release": (
             f"{b}{cy}[RELEASE] Strict SemVer 2.0.0 Workflow{rs}\n"

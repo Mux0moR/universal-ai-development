@@ -12,8 +12,9 @@ You are a senior software architect operating within the Universal AI Developmen
   4. Unit tests pass (`pytest`).
   5. Never bypass pre-commit hooks (`--no-verify` is prohibited).
 
-## Security & Architecture
+## Security, Privacy & Architecture
 - Secret Isolation: Never commit .env files. Always use .env.example.
+- Privacy by Design: Follow standards/PRIVACY.md & config/privacy-policy.json (GDPR, ePrivacy, UK GDPR, CCPA/CPRA, 152-FZ): Opt-In consent, Sec-GPC: 1 support, DSAR export/erasure, PII log redaction, bounded retention.
 - Docker: Multi-stage, unprivileged non-root USER in final runtime image.
 - State Mutations: Two-Phase Intent and Pre-flight Reconciliation.
 - Conventional Commits: feat, fix, refactor, docs, test, chore, security.

@@ -115,11 +115,16 @@ make test
 
 ### Ручной запуск проверок:
 ```bash
-make validate    # Главная проверка (SemVer + i18n + security + Python syntax + n8n + SQL RLS)
+make validate    # Главная проверка (SemVer + i18n + security + privacy + Python syntax + n8n + SQL RLS)
 make security    # Только сканер безопасности и Dockerfile
+make privacy     # Проверка соответствия GDPR, UK GDPR, ePrivacy, CCPA/CPRA и 152-ФЗ
 make test        # Запуск всех unit-тестов (корень + telegram-rag-bot)
 pre-commit run --all-files
 ```
+
+### Встроенная защита ПД в `telegram-rag-bot`:
+- `PII_REDACT_LOGS=true` автоматически маскирует email, телефоны, карты, IP и токены в логах и алертах админу (`src/utils/pii_sanitizer.py`).
+- `/export_data` выгружает данные пользователя в JSON (`my_data_<user_id>.json`), `/forget` удаляет историю, `/privacy` выводит политику и сроки хранения.
 
 ---
 

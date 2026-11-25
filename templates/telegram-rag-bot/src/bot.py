@@ -24,6 +24,7 @@ from src.services.ai_service import AIService
 from src.services.alert_service import send_admin_alert
 from src.storage.audit_log import AuditLogStore
 from src.storage.dialog_memory import DialogMemory
+from src.utils.pii_sanitizer import PIIRedactingFilter
 
 logging.basicConfig(
     level=logging.INFO,
@@ -91,6 +92,8 @@ async def setup_bot_commands(bot: Bot) -> None:
         BotCommand(command="lang", description="🌐 Language / Выбор языка"),
         BotCommand(command="clear", description="🗑 Clear history / Очистить память"),
         BotCommand(command="forget", description="🗑 Forget history / Забыть контекст"),
+        BotCommand(command="export_data", description="📦 Export my data / Экспорт ПД (JSON)"),
+        BotCommand(command="privacy", description="🛡 Privacy notice / Политика данных"),
         BotCommand(command="id", description="🔍 Diagnostic ID / Мой ID"),
         BotCommand(command="admin", description="🛠 Admin panel / Панель админа"),
         BotCommand(command="docs", description="📚 Wiki articles / База знаний"),
@@ -186,6 +189,11 @@ async def main() -> None:
     args = parser.parse_args()
 
     settings = get_settings()
+    if settings.pii_redact_logs:
+        pii_filter = PIIRedactingFilter()
+        for handler in logging.getLogger().handlers:
+            handler.addFilter(pii_filter)
+
     logger.info(
         f"Initializing Smart Bot with model '{settings.gemini_model}' in mode '{settings.bot_mode}'..."
     )
@@ -207,6 +215,9 @@ async def main() -> None:
     audit_db_path = settings.storage_dir / "audit_log.sqlite3"
     audit_store = AuditLogStore(db_path=audit_db_path)
     await audit_store.init_db()
+    pruned_audit = await audit_store.prune_old_logs(settings.audit_log_retention_days)
+    if pruned_audit:
+        logger.info(f"Pruned {pruned_audit} expired audit log record(s) per retention policy.")
 
     # Startup knowledge base indexing
     indexed_count = await retriever.index_knowledge_base()

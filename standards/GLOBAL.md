@@ -3,7 +3,7 @@
 ## 1. Core Principles
 - **One Technical Language**: English is the sole language for identifiers, code comments, docstrings, technical documentation, commits, issues, and PRs.
 - **Multilingual User Experience**: Seven supported interface languages (`en`, `de`, `fr`, `fi`, `ru`, `ka`, `el`). Mandatory default and fallback is English (`en`). Georgian uses directory `ka` and UI label `GE`; Greek uses directory `el` and UI label `EL`.
-- **Security by Default**: Zero secret leaks, mandatory TLS, Row-Level Security, defense-in-depth, and PII sanitization.
+- **Security & Privacy by Default**: Zero secret leaks, mandatory TLS, Row-Level Security, defense-in-depth, PII sanitization, and multi-jurisdiction privacy compliance (`standards/PRIVACY.md` / `config/privacy-policy.json`).
 - **Automated Verification**: If a standard can be checked by code, it MUST be enforced via automated linters, scripts, and pre-commit hooks.
 - **Resilience & Idempotency**: Workflows and state mutations adhere to Two-Phase Intent (`IN_FLIGHT` -> `COMMITTED`) and Pre-Flight Reconciliation.
 

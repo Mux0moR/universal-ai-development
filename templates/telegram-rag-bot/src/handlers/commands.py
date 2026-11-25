@@ -1,12 +1,20 @@
-"""Command handlers: /start, /help, /lang, /id, /status, /reindex, /forget."""
+"""Command handlers: /start, /help, /lang, /id, /status, /reindex, /forget, /export_data, /privacy."""
 
 from __future__ import annotations
 
+import datetime as dt
+import json
 from typing import Any, Callable
 
 from aiogram import F, Router
 from aiogram.filters import Command, CommandStart
-from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import (
+    BufferedInputFile,
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    Message,
+)
 
 from src.config import Settings
 from src.middlewares.i18n import SUPPORTED_LOCALES, set_user_locale
@@ -234,11 +242,50 @@ async def handle_forget(
     dialog_memory: DialogMemory,
     t: Callable[..., str],
 ) -> None:
-    """Clear conversation history (152-FZ / GDPR Right to be Forgotten)."""
+    """Clear conversation history (152-FZ / GDPR / CCPA Right to Erasure)."""
     if not message.from_user:
         return
     await dialog_memory.clear_history(message.from_user.id)
     await message.answer(t("bot.history_cleared"))
+
+
+@router.message(Command("export_data"))
+async def handle_export_data(
+    message: Message,
+    dialog_memory: DialogMemory,
+    settings: Settings,
+    t: Callable[..., str],
+) -> None:
+    """Export user personal data in portable JSON (GDPR Art. 15/20, CCPA Right to Know)."""
+    if not message.from_user:
+        return
+
+    user_id = message.from_user.id
+    turns = await dialog_memory.export_user_data(user_id)
+    if not turns:
+        await message.answer(t("bot.export_empty"))
+        return
+
+    payload = {
+        "exported_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "user_id": user_id,
+        "retention_ttl_seconds": settings.memory_ttl_seconds,
+        "conversation_turns": turns,
+    }
+    raw_bytes = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
+    doc = BufferedInputFile(raw_bytes, filename=f"my_data_{user_id}.json")
+    await message.answer_document(doc, caption=t("bot.export_ready", count=len(turns)))
+
+
+@router.message(Command("privacy"))
+async def handle_privacy(
+    message: Message,
+    settings: Settings,
+    t: Callable[..., str],
+) -> None:
+    """Display localized privacy notice, retention TTL, and user data rights."""
+    ttl_hours = max(1, round(settings.memory_ttl_seconds / 3600))
+    await message.answer(t("bot.privacy_notice", hours=ttl_hours))
 
 
 @router.message(Command("status"))

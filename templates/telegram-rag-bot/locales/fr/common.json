@@ -20,7 +20,10 @@
     "btn_clear": "🗑 Effacer la mémoire",
     "btn_id": "🔍 Mon ID",
     "btn_admin": "🛠 Panneau d'admin",
-    "btn_docs": "📚 Documents Wiki"
+    "btn_docs": "📚 Documents Wiki",
+    "export_ready": "📦 Exportation de vos données personnelles ({count} échanges enregistrés).",
+    "export_empty": "📭 Aucune donnée personnelle active ni historique de conversation n'est enregistré pour votre compte.",
+    "privacy_notice": "🛡 <b>Avis de confidentialité et protection des données</b>\n\n• <b>Données stockées</b> : Historique de dialogue à court terme lié à votre ID Telegram (suppression automatique après {hours}h).\n• <b>Médias</b> : Les notes vocales et vidéo sont traitées en mémoire vive sans stockage persistant sur disque.\n• <b>Sous-traitants</b> : Google Gemini API & Telegram Bot API.\n• <b>Vos droits (RGPD / UK GDPR / CCPA / 152-FZ)</b> :\n  - /export_data - Exporter vos données au format JSON\n  - /forget - Effacer définitivement votre historique"
   },
   "common": {
     "save": "Enregistrer",
