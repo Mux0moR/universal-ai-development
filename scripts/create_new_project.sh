@@ -103,6 +103,13 @@ cp "${TEMPLATE_ROOT}/CONTRIBUTING.md" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/.gitignore" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/.pre-commit-config.yaml" "${TARGET_DIR}/"
 cp "${TEMPLATE_ROOT}/Makefile" "${TARGET_DIR}/"
+# Place developer manuals in project root (keep docs/ strictly reserved for RAG Wiki)
+if [[ -f "${TEMPLATE_ROOT}/docs/DEVELOPER_MANUAL.md" ]]; then
+    cp "${TEMPLATE_ROOT}/docs/DEVELOPER_MANUAL.md" "${TARGET_DIR}/"
+fi
+if [[ -f "${TEMPLATE_ROOT}/docs/DEVELOPER_MANUAL_RU.md" ]]; then
+    cp "${TEMPLATE_ROOT}/docs/DEVELOPER_MANUAL_RU.md" "${TARGET_DIR}/"
+fi
 
 # Copy directories
 mkdir -p "${TARGET_DIR}/.agents" "${TARGET_DIR}/.gemini" "${TARGET_DIR}/standards" "${TARGET_DIR}/config" "${TARGET_DIR}/scripts" "${TARGET_DIR}/locales" "${TARGET_DIR}/.github"

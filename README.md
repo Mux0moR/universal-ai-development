@@ -2,6 +2,8 @@
 
 > **One Codebase · One Technical Language · Seven Interface Languages (Default: EN) · Automated Quality Control**
 > Unified engineering standard and quality gates for **Gemini CLI** and **Google Antigravity**.
+>
+> 📖 **Daily Reference**: [Developer Manual (EN)](docs/DEVELOPER_MANUAL.md) · [Мануал разработчика (RU)](docs/DEVELOPER_MANUAL_RU.md) · Terminal Cheatsheet: `make guide`
 
 ---
 
@@ -124,7 +126,12 @@ universal-ai-development/
 │   ├── validate_n8n.py          # n8n workflow JSON validator
 │   ├── validate_project.py      # Master project profile & SemVer orchestrator
 │   ├── check_commit_msg.py      # Conventional Commits hook validator
-│   └── bump_version.py          # Automated SemVer & CHANGELOG.md bumper
+│   ├── bump_version.py          # Automated SemVer & CHANGELOG.md bumper
+│   └── dev_guide.py             # Interactive terminal developer guide (`make guide`)
+│
+├── docs/
+│   ├── DEVELOPER_MANUAL.md      # Canonical English developer playbook
+│   └── DEVELOPER_MANUAL_RU.md   # Russian practical developer handbook
 │
 ├── .github/
 │   ├── copilot-instructions.md  # GitHub Copilot agent directives
@@ -188,6 +195,7 @@ This script:
 ### 2. Developer Workflow via Makefile
 Common engineering commands are centralized via `Makefile`:
 ```bash
+make guide          # Show interactive developer cheatsheet (supports TOPIC=release|i18n|new|bot)
 make validate       # Run master project quality gate across active profiles
 make validate-i18n  # Validate translation consistency across all 7 locales
 make sync-i18n      # Automatically synchronize missing keys from en/common.json

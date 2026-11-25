@@ -1,12 +1,14 @@
-.PHONY: help setup validate validate-i18n sync-i18n security test version release-check bump-patch bump-minor bump-major clean
+.PHONY: help guide setup validate validate-i18n sync-i18n security test version release-check bump-patch bump-minor bump-major clean
 
 PYTHON ?= python3
+TOPIC ?= all
 
 help:
 	@echo "Universal AI Development Framework"
 	@echo "Usage: make [target]"
 	@echo ""
 	@echo "Targets:"
+	@echo "  guide          Show interactive developer cheatsheet (TOPIC=all|new|dev|i18n|security|release|bot|troubleshoot)"
 	@echo "  setup          Install pre-commit hooks and verify environment"
 	@echo "  validate       Execute master project validation suite across active profiles"
 	@echo "  validate-i18n  Validate i18n translation key parity across all 7 locales"
@@ -19,6 +21,9 @@ help:
 	@echo "  bump-minor     Increment MINOR version (x.Y.0)"
 	@echo "  bump-major     Increment MAJOR version (X.0.0)"
 	@echo "  clean          Remove temporary caches, build artifacts, and pycache"
+
+guide:
+	@$(PYTHON) scripts/dev_guide.py --topic $(TOPIC)
 
 setup:
 	@./scripts/install_hooks.sh

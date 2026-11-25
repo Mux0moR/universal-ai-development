@@ -13,6 +13,7 @@ This repository adheres to the **Universal AI Development Standard** defined in 
 4. **Idempotency & Resilience**: Two-Phase Intent (`IN_FLIGHT` -> `COMMITTED`) and Pre-Flight Reconciliation.
 
 ## Common Developer Commands
+- Show interactive cheatsheet: `make guide` (or `python3 scripts/dev_guide.py`)
 - Run project validation: `make validate` (or `python3 scripts/validate_project.py`)
 - Run i18n validator: `make validate-i18n` (or `python3 scripts/validate_i18n.py`)
 - Synchronize missing locale keys: `make sync-i18n` (or `python3 scripts/sync_i18n.py`)
@@ -20,4 +21,4 @@ This repository adheres to the **Universal AI Development Standard** defined in 
 - Run test suite: `make test` (or `pytest templates/telegram-rag-bot/tests`)
 - Pre-commit check: `pre-commit run --all-files`
 
-Refer to [standards/GLOBAL.md](standards/GLOBAL.md) for full architecture boundaries and Definition of Done.
+Refer to [standards/GLOBAL.md](standards/GLOBAL.md) for full architecture boundaries and Definition of Done, and [docs/DEVELOPER_MANUAL.md](docs/DEVELOPER_MANUAL.md) for operational recipes.
