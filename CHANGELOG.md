@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+### Added
+- **frontend**: integrate modern-web-guidance into TypeScript profile and Makefile
+
 ## [1.4.1] - 2026-11-25
 
 ### Fixed
