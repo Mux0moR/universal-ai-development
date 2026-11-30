@@ -129,6 +129,10 @@ pre-commit run --all-files
 ### Платежный контур (`templates/payments/` и `standards/PAYMENTS.md`):
 - Для приема оплаты (Telegram Stars `XTR`, Stripe/Paddle MoR, ЮKassa 54-ФЗ) используй `Money.amount_minor` (целые копейки/центы без `float`), двухфазный `PaymentLedger` и `verify_hmac_sha256_signature` по сырым байтам вебхука.
 
+### Фронтенд и Modern Web UI (`standards/TYPESCRIPT.md`):
+- Перед написанием HTML/CSS/клиентского JS запрашивай актуальные нативные браузерные паттерны через `npx -y modern-web-guidance@latest search "<query>"` (Popover, `<dialog>`, Anchor Positioning, Container Queries, `oklch()`).
+- Для аудита легаси-паттернов во фронтенде запускай `make web-audit`.
+
 ---
 
 ## 5. Сценарий 5: Версионирование и выпуск релизов (SemVer)

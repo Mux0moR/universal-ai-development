@@ -15,7 +15,19 @@
   - Keep state localized to the lowest possible component tree node.
   - Use custom hooks to isolate business logic, API requests, and side effects from presentation components.
 
-## 3. Localization (i18n) Usage
+## 3. Modern Web Platform Standards (`GoogleChrome/modern-web-guidance`)
+- Before writing HTML, CSS, or client-side DOM/UI code (dialogs, popovers, tooltips, tables, forms, scroll animations, dark mode, INP performance), consult **Modern Web Guidance** so agents use native platform capabilities instead of bloated JS or legacy polyfills:
+  ```bash
+  npx -y modern-web-guidance@latest search "<2-5 word query>"
+  npx -y modern-web-guidance@latest retrieve "<guide-id>"
+  ```
+- Prefer native Baseline browser features (`<dialog>`, Popover API, Anchor Positioning, CSS Container Queries, `oklch()`, View Transitions, `:user-invalid`, `scheduler.yield`) with lightweight fallbacks.
+- Install globally for coding agents when working on frontend projects:
+  ```bash
+  npx -y modern-web-guidance@latest install
+  ```
+
+## 4. Localization (i18n) Usage
 - Never write raw strings in JSX/TSX elements.
 - Use established hooks (e.g. `const { t } = useTranslation();`) for all rendered text:
   ```tsx
@@ -27,10 +39,11 @@
   ```
 - Ensure dynamic variables use interpolation: `t("greeting.hello", { name: user.name })`.
 
-## 4. Verification Checklist
-Before committing TypeScript code:
+## 5. Verification Checklist
+Before committing TypeScript / Web UI code:
 ```bash
 npm run lint # or npx eslint .
 npm run type-check # or npx tsc --noEmit
 npm run test # or npx vitest run
+make web-audit # or npx -y modern-web-guidance@latest legacy-scan .
 ```

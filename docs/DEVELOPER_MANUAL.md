@@ -129,6 +129,10 @@ pre-commit run --all-files
 ### Payment Integration (`templates/payments/` & `standards/PAYMENTS.md`)
 - Use integer minor units (`Money.amount_minor`), Two-Phase `PaymentLedger`, and raw-body `verify_hmac_sha256_signature` for Stripe, Paddle MoR, YooKassa, or Telegram Stars (`XTR`).
 
+### Frontend & Modern Web UI (`standards/TYPESCRIPT.md`)
+- Before writing HTML/CSS/client JS, query `npx -y modern-web-guidance@latest search "<query>"` so agents use native Baseline APIs (`<dialog>`, Popover, Anchor Positioning, Container Queries, `oklch()`).
+- Run `make web-audit` to scan frontend code for legacy patterns.
+
 ---
 
 ## 5. Scenario: Semantic Versioning & Releases (SemVer 2.0.0)

@@ -91,9 +91,10 @@ def build_sections(c: dict[str, str], project: str, version: str, profiles: list
             f"{b}{cy}[DEV] Daily Engineering Cycle{rs}\n"
             f"  1. {ye}/plan{rs}           Align architecture & tests before editing code\n"
             f"  2. Code           Strictly English identifiers, comments, docstrings & docs\n"
-            f"  3. Localize       Edit locales/en/common.json -> run {gr}make sync-i18n{rs}\n"
-            f"  4. Verify         Run {gr}make validate && make test && pre-commit run --all-files{rs}\n"
-            f"  5. Commit         English Conventional Commit ({ye}feat:{rs} | {ye}fix:{rs} | {ye}docs:{rs} | {ye}security:{rs})\n"
+            f"  3. Web UI         Use {gr}npx -y modern-web-guidance@latest search <query>{rs} & {gr}make web-audit{rs}\n"
+            f"  4. Localize       Edit locales/en/common.json -> run {gr}make sync-i18n{rs}\n"
+            f"  5. Verify         Run {gr}make validate && make test && pre-commit run --all-files{rs}\n"
+            f"  6. Commit         English Conventional Commit ({ye}feat:{rs} | {ye}fix:{rs} | {ye}docs:{rs} | {ye}security:{rs})\n"
         ),
         "i18n": (
             f"{b}{cy}[I18N] 7-Locale Translation Workflow (Default: en){rs}\n"

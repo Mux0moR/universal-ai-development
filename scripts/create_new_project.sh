@@ -284,6 +284,9 @@ Autonomous AI application developed under the **Universal AI Development Standar
 
 # Run project validation suite
 python3 scripts/validate_project.py
+
+# Audit frontend/web UI for legacy patterns (when typescript profile is active)
+make web-audit
 \`\`\`
 EOF
 else
