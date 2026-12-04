@@ -1,6 +1,6 @@
 # Google ADK & GenAI SDK
-google-adk>=2.2.0
-google-genai>=3.6.1
+google-adk>=2.16.0
+google-genai>=3.7.0
 
 # Configuration & Validation
 pydantic>=2.10.0
