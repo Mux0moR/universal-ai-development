@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-04
+
+### Added
+- **adk**: integrate Google ADK standard, MCP/A2A blueprint, and validation gates
+
 ## [1.5.0] - 2026-11-30
 
 ### Added
