@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-04
+
+### Changed
+- **readme**: add Zenodo DOI badge
+
 ## [1.6.1] - 2026-12-04
 
 ### Changed
