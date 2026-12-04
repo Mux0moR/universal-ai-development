@@ -127,6 +127,8 @@ def test_validate_project_semver_parity(tmp_path: Path, monkeypatch: pytest.Monk
 
     monkeypatch.setattr(validate_project, "VERSION_FILE", version_file)
     monkeypatch.setattr(validate_project, "CHANGELOG_FILE", changelog_file)
+    citation_file = tmp_path / "CITATION.cff"
+    monkeypatch.setattr(validate_project, "CITATION_FILE", citation_file)
 
     # Missing VERSION file
     assert validate_project.check_semver_parity({"version": "1.2.0"})
@@ -145,3 +147,17 @@ def test_validate_project_semver_parity(tmp_path: Path, monkeypatch: pytest.Monk
     # Clean match
     changelog_file.write_text("## [1.2.0] - 2026-11-25\n", encoding="utf-8")
     assert validate_project.check_semver_parity({"version": "1.2.0"}) == []
+
+    # CITATION.cff drift detection and sync via update_citation_file
+    citation_file.write_text(
+        'cff-version: 1.2.0\nversion: "1.1.0"\ndate-released: "2026-11-01"\n',
+        encoding="utf-8",
+    )
+    cit_errors = validate_project.check_semver_parity({"version": "1.2.0"})
+    assert any("CITATION.cff" in err for err in cit_errors)
+
+    bump_version.update_citation_file(citation_file, "1.2.0", release_date="2026-12-04")
+    assert validate_project.check_semver_parity({"version": "1.2.0"}) == []
+    updated_citation = citation_file.read_text(encoding="utf-8")
+    assert 'version: "1.2.0"' in updated_citation
+    assert 'date-released: "2026-12-04"' in updated_citation

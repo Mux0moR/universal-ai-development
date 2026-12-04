@@ -1,6 +1,8 @@
 # Universal AI Development Framework
 
 [![DOI](https://zenodo.org/badge/github/1469910253.svg)](https://doi.org/10.5281/zenodo.24832252)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--0186--4421-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0008-0186-4421)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 > **One Codebase · One Technical Language · Seven Interface Languages (Default: EN) · Automated Quality Control**
 > Unified engineering standard and quality gates for **Gemini CLI** and **Google Antigravity**.
@@ -268,5 +270,5 @@ The framework operates on a **Living Standard** methodology governed by strict [
 
 ---
 
-## 9. License
-Internal Development Standard. Maintained for production-grade autonomous AI engineering.
+## 9. License & Citation
+Licensed under the [Apache License 2.0](LICENSE). Citation metadata is maintained in [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) (ORCID: [0009-0008-0186-4421](https://orcid.org/0009-0008-0186-4421)).

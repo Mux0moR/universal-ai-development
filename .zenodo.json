@@ -1,0 +1,28 @@
+{
+  "title": "Universal AI Development Framework",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kraemer, Ingvar",
+      "orcid": "0009-0008-0186-4421"
+    }
+  ],
+  "keywords": [
+    "ai-engineering",
+    "google-adk",
+    "gemini-cli",
+    "antigravity",
+    "devsecops",
+    "privacy-by-design",
+    "i18n",
+    "semver"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mux0moR/universal-ai-development",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

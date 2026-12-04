@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "project-profile.json"
 VERSION_FILE = ROOT / "VERSION"
 CHANGELOG_FILE = ROOT / "CHANGELOG.md"
+CITATION_FILE = ROOT / "CITATION.cff"
 
 SEMVER_PATTERN = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
@@ -94,6 +95,16 @@ def check_semver_parity(profile: dict[str, Any]) -> list[str]:
         if f"## [{version_str}]" not in changelog_text:
             errors.append(
                 f"CHANGELOG.md is missing release section header '## [{version_str}]'."
+            )
+
+    if CITATION_FILE.is_file():
+        citation_text = CITATION_FILE.read_text(encoding="utf-8")
+        match = re.search(r'(?m)^version:\s*["\']?([^"\'\r\n]+)["\']?\s*$', citation_text)
+        if not match:
+            errors.append("CITATION.cff is missing a top-level 'version' field.")
+        elif match.group(1).strip() != version_str:
+            errors.append(
+                f"Version drift: VERSION='{version_str}' != CITATION.cff='{match.group(1).strip()}'."
             )
 
     return errors

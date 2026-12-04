@@ -203,6 +203,29 @@ def update_profile_version(profile_path: Path, new_version: str) -> None:
     )
 
 
+def update_citation_file(
+    citation_path: Path,
+    new_version: str,
+    release_date: str | None = None,
+) -> None:
+    """Update 'version' and 'date-released' fields in CITATION.cff if present."""
+    if not citation_path.is_file():
+        return
+    date_str = release_date or dt.date.today().isoformat()
+    text = citation_path.read_text(encoding="utf-8")
+    text = re.sub(
+        r"(?m)^version:\s*.*$",
+        f'version: "{new_version}"',
+        text,
+    )
+    text = re.sub(
+        r"(?m)^date-released:\s*.*$",
+        f'date-released: "{date_str}"',
+        text,
+    )
+    citation_path.write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Bump project SemVer across VERSION, project-profile.json, and CHANGELOG.md."
@@ -241,6 +264,7 @@ def main() -> int:
     version_file = ROOT / "VERSION"
     profile_file = ROOT / "config" / "project-profile.json"
     changelog_file = ROOT / "CHANGELOG.md"
+    citation_file = ROOT / "CITATION.cff"
 
     if not version_file.is_file():
         print("ERROR: Root VERSION file not found.", file=sys.stderr)
@@ -269,6 +293,7 @@ def main() -> int:
     version_file.write_text(f"{next_version}\n", encoding="utf-8")
     update_profile_version(profile_file, next_version)
     update_changelog_file(changelog_file, section_text)
+    update_citation_file(citation_file, next_version)
 
     # Run master validation suite before committing/tagging
     validate_script = ROOT / "scripts" / "validate_project.py"
@@ -279,8 +304,11 @@ def main() -> int:
             return val_res.returncode
 
     if args.commit:
+        staged_files = ["VERSION", "config/project-profile.json", "CHANGELOG.md"]
+        if citation_file.is_file():
+            staged_files.append("CITATION.cff")
         subprocess.run(
-            ["git", "add", "VERSION", "config/project-profile.json", "CHANGELOG.md"],
+            ["git", "add", *staged_files],
             cwd=ROOT,
             check=True,
         )
