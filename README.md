@@ -1,5 +1,7 @@
 # Universal AI Development Framework
 
+[![DOI](https://zenodo.org/badge/github/1469910253.svg)](https://doi.org/10.5281/zenodo.24832252)
+
 > **One Codebase · One Technical Language · Seven Interface Languages (Default: EN) · Automated Quality Control**
 > Unified engineering standard and quality gates for **Gemini CLI** and **Google Antigravity**.
 >
