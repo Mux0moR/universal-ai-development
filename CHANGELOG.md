@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-04
+
+### Added
+- **meta**: add Apache-2.0 LICENSE, CITATION.cff, .zenodo.json, and ORCID attribution
+
 ## [1.6.2] - 2026-12-04
 
 ### Changed
