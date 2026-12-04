@@ -85,7 +85,9 @@ def build_sections(c: dict[str, str], project: str, version: str, profiles: list
             f"  # Blank project with custom stack & .venv:\n"
             f"  {gr}./scripts/create_new_project.sh -n my_app -t /path/to/my_app -p python,docker -v{rs}\n\n"
             f"  # Production Telegram RAG Bot blueprint with .venv:\n"
-            f"  {gr}./scripts/create_new_project.sh -n clinic_bot -t /path/to/clinic_bot -m telegram-rag-bot -v{rs}\n"
+            f"  {gr}./scripts/create_new_project.sh -n clinic_bot -t /path/to/clinic_bot -m telegram-rag-bot -v{rs}\n\n"
+            f"  # Google ADK AI Agent (MCP & A2A) blueprint:\n"
+            f"  {gr}./scripts/create_new_project.sh -n my_agent -t /path/to/my_agent -p python,adk -m ai-agent -v{rs}\n"
         ),
         "dev": (
             f"{b}{cy}[DEV] Daily Engineering Cycle{rs}\n"

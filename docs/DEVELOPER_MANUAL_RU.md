@@ -53,6 +53,17 @@ flowchart LR
   --venv
 ```
 
+### Вариант В: Агент на базе Google ADK (MCP и A2A)
+```bash
+./scripts/create_new_project.sh \
+  --name support_agent \
+  --target /path/to/support_agent \
+  --profiles python,adk \
+  --template ai-agent \
+  --venv
+```
+Проверка моделей ADK, `root_agent` и запрета старого Workspace REST API: `make adk-check`.
+
 ### Что делать сразу после генерации
 ```bash
 cd /path/to/clinic_bot

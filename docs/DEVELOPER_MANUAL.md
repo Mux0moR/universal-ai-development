@@ -53,6 +53,17 @@ Use `scripts/create_new_project.sh` to scaffold a clean repository with Git hook
   --venv
 ```
 
+### Option C: Google ADK Agent Blueprint (MCP & A2A)
+```bash
+./scripts/create_new_project.sh \
+  --name support_agent \
+  --target /path/to/support_agent \
+  --profiles python,adk \
+  --template ai-agent \
+  --venv
+```
+Validate ADK models, `root_agent`, and Workspace MCP compliance anytime with `make adk-check`.
+
 ### Immediately After Scaffolding
 ```bash
 cd /path/to/clinic_bot

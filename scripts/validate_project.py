@@ -173,6 +173,16 @@ def validate_project() -> bool:
             ):
                 overall_success = False
 
+    # 6. Google ADK profile checks
+    if "adk" in active_profiles:
+        adk_script = ROOT / "scripts" / "validate_adk.py"
+        if adk_script.is_file():
+            if not run_command(
+                [sys.executable, str(adk_script)],
+                "Google ADK compliance check",
+            ):
+                overall_success = False
+
     return overall_success
 
 

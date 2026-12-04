@@ -38,6 +38,13 @@ repos:
         pass_filenames: false
         files: ^(config/privacy-policy\.json|scripts/validate_privacy\.py|.*\.(py|ts|tsx|js|jsx))$
 
+      - id: adk-compliance
+        name: Validate Google ADK Agent Standards
+        entry: python3 scripts/validate_adk.py
+        language: system
+        pass_filenames: false
+        files: ^(standards/ADK\.md|scripts/validate_adk\.py|templates/ai-agent/.*\.py|.*agent\.py)$
+
       - id: n8n-workflow-check
         name: Validate n8n Workflows
         entry: python3 scripts/validate_n8n.py

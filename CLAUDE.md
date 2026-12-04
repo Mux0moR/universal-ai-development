@@ -19,7 +19,8 @@ This repository adheres to the **Universal AI Development Standard** defined in 
 - Run i18n validator: `make validate-i18n` (or `python3 scripts/validate_i18n.py`)
 - Synchronize missing locale keys: `make sync-i18n` (or `python3 scripts/sync_i18n.py`)
 - Run security scanner: `make security` (or `python3 scripts/security_check.py`)
-- Run test suite: `make test` (or `pytest templates/telegram-rag-bot/tests`)
+- Run ADK compliance check: `make adk-check` (or `python3 scripts/validate_adk.py`)
+- Run test suite: `make test` (or `pytest tests/ templates/telegram-rag-bot/tests`)
 - Pre-commit check: `pre-commit run --all-files`
 
 Refer to [standards/GLOBAL.md](standards/GLOBAL.md) for full architecture boundaries and Definition of Done, and [docs/DEVELOPER_MANUAL.md](docs/DEVELOPER_MANUAL.md) for operational recipes.

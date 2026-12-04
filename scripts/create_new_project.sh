@@ -26,9 +26,9 @@ Options:
   -n, --name NAME           Project name (required)
   -t, --target PATH         Target project directory (required)
   -p, --profiles LIST       Comma-separated active profiles (default: python,docker)
-                            Available: python, typescript, docker, n8n, supabase
+                            Available: python, typescript, docker, n8n, supabase, adk
   -m, --template NAME       Production blueprint preset (default: blank)
-                            Available: blank, telegram-rag-bot
+                            Available: blank, telegram-rag-bot, ai-agent
   -j, --jurisdictions LIST  Comma-separated privacy regimes (default: all 5)
                             Available: EU_GDPR, EPRIVACY, UK_GDPR, US_CCPA_CPRA, RU_152FZ, CH_FADP
   -v, --venv                Create isolated Python virtual environment (.venv) and install dependencies
@@ -40,6 +40,9 @@ Examples:
 
   # Scaffold full production-ready Wiki-first RAG Telegram bot with .venv
   $(basename "$0") --name clinic_bot --target /path/to/clinic_bot --template telegram-rag-bot --venv
+
+  # Scaffold Google ADK AI Agent (MCP & A2A ready)
+  $(basename "$0") --name support_agent --target /path/to/support_agent --profiles python,adk --template ai-agent --venv
 EOF
 }
 
@@ -260,6 +263,21 @@ if [[ "${TEMPLATE}" == "telegram-rag-bot" ]]; then
     sed -i "s/smart_bot_service/${PROJECT_NAME}_service/g" "${TARGET_DIR}/docker-compose.yml"
     sed -i "s/smart_bot/${PROJECT_NAME}/g" "${TARGET_DIR}/docker-compose.yml"
     sed -i "s/# Smart Bot/# ${PROJECT_NAME}/g" "${TARGET_DIR}/README.md"
+
+elif [[ "${TEMPLATE}" == "ai-agent" ]]; then
+    TEMPLATE_SRC="${TEMPLATE_ROOT}/templates/ai-agent"
+    if [[ ! -d "${TEMPLATE_SRC}" ]]; then
+        echo "Error: Template '${TEMPLATE}' not found at ${TEMPLATE_SRC}" >&2
+        exit 1
+    fi
+
+    echo "▶ Injecting 'ai-agent' Google ADK blueprint..."
+    mkdir -p "${TARGET_DIR}/app" "${TARGET_DIR}/tests"
+    cp -r "${TEMPLATE_SRC}/app/." "${TARGET_DIR}/app/"
+    cp -r "${TEMPLATE_SRC}/tests/." "${TARGET_DIR}/tests/"
+    cp "${TEMPLATE_SRC}/requirements.txt" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/.env.example" "${TARGET_DIR}/"
+    cp "${TEMPLATE_SRC}/README.md" "${TARGET_DIR}/"
 
 elif [[ "${TEMPLATE}" == "blank" ]]; then
     # Generate base README.md for new blank project

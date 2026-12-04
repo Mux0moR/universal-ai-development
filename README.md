@@ -49,7 +49,7 @@ Governed dynamically by `config/project-profile.json`:
 - **Containers**: Docker, Docker Compose, unprivileged users, minimal base images, Hadolint.
 - **Automation**: n8n workflows with credential isolation and English node naming.
 - **Database**: Supabase, PostgreSQL, numbered migrations, mandatory Row Level Security (RLS).
-- **AI Integrations**: Google GenAI SDK (`gemini-3.8-flash`, `gemini-4-argon`), MCP tools.
+- **AI Integrations**: Google ADK (`google-adk >= 2.16.0`), Google GenAI SDK (`google-genai >= 3.7.0`, `gemini-4-hydrogen`, `gemini-4-carbon`), MCP (`McpToolset`), A2A.
 
 ---
 
@@ -105,7 +105,8 @@ universal-ai-development/
 │   ├── GIT.md                   # Conventional Commits & branching
 │   ├── VERSIONING.md            # Strict SemVer 2.0.0 policy & release gates
 │   ├── PRIVACY.md               # Multi-jurisdiction GDPR/CCPA/152-FZ controls
-│   └── PAYMENTS.md              # Provider-agnostic payment & ledger standards
+│   ├── PAYMENTS.md              # Provider-agnostic payment & ledger standards
+│   └── ADK.md                   # Google ADK, MCP, Workspace CLI & A2A standards
 │
 ├── config/
 │   ├── i18n-policy.json         # Localization policy configuration
@@ -127,6 +128,7 @@ universal-ai-development/
 │   ├── sync_i18n.py             # Automated i18n synchronization across 7 locales
 │   ├── security_check.py        # Secret leak, TLS & Docker non-root scanner
 │   ├── validate_privacy.py      # Multi-jurisdiction privacy & cookie validator
+│   ├── validate_adk.py          # Google ADK model, root_agent & MCP validator
 │   ├── validate_n8n.py          # n8n workflow JSON validator
 │   ├── validate_project.py      # Master project profile & SemVer orchestrator
 │   ├── check_commit_msg.py      # Conventional Commits hook validator
@@ -147,7 +149,7 @@ universal-ai-development/
 └── templates/
     ├── fullstack/               # FastAPI + React scaffolding
     ├── automation/              # n8n + Docker + Supabase scaffolding
-    ├── ai-agent/                # Google GenAI SDK agent scaffolding
+    ├── ai-agent/                # Google ADK (google-adk, MCP, A2A) blueprint
     ├── payments/                # Idempotent multi-provider payment ledger & HMAC verifier
     └── privacy/                 # RoPA & Subprocessor legal handover template
 ```

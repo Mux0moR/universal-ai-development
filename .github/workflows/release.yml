@@ -43,6 +43,9 @@ jobs:
           if [ -f "templates/payments/requirements.txt" ]; then
             pip install -r templates/payments/requirements.txt
           fi
+          if [ -f "templates/ai-agent/requirements.txt" ]; then
+            pip install -r templates/ai-agent/requirements.txt
+          fi
           if [ -f "templates/telegram-rag-bot/requirements.txt" ]; then
             pip install -r templates/telegram-rag-bot/requirements.txt
           fi
@@ -54,6 +57,9 @@ jobs:
         run: |
           if [ -d "tests" ]; then
             pytest -v tests/
+          fi
+          if [ -d "templates/ai-agent/tests" ]; then
+            pytest -v templates/ai-agent/tests
           fi
           if [ -d "templates/telegram-rag-bot/tests" ]; then
             pytest -v templates/telegram-rag-bot/tests
