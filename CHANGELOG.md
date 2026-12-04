@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-04
+
+### Changed
+- **deps**: align google-adk >= 2.16.0 and google-genai >= 3.7.0 baseline
+
 ## [1.6.0] - 2026-12-04
 
 ### Added
