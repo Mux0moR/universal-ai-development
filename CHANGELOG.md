@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-05
+
+### Changed
+- **deps**: align ADK/GenAI/MCP/A2A template dependencies and TypeScript baselines
+
 ## [1.7.1] - 2026-12-05
 
 ### Fixed
