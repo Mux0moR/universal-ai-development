@@ -1,11 +1,14 @@
-# Google ADK & GenAI SDK
-google-adk>=2.16.0
+# Google ADK, GenAI SDK, MCP & A2A
+google-adk[a2a,mcp]>=2.16.0
 google-genai>=3.7.0
+mcp>=2.3.0
+a2a-sdk>=1.4.0
 
 # Configuration & Validation
-pydantic>=2.10.0
-pydantic-settings>=2.7.0
-python-dotenv>=1.0.0
+pydantic>=2.12.0
+pydantic-settings>=2.12.0
+python-dotenv>=1.2.0
 
 # Testing
-pytest>=8.4.0
+pytest>=9.2.0
+pytest-asyncio>=1.5.0

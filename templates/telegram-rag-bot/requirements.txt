@@ -5,9 +5,9 @@ aiogram>=3.34.0
 google-genai>=3.7.0
 
 # Configuration & Secrets
-pydantic>=2.10.0
-pydantic-settings>=2.7.0
-python-dotenv>=1.0.0
+pydantic>=2.12.0
+pydantic-settings>=2.12.0
+python-dotenv>=1.2.0
 
 # Asynchronous Storage & Database
 aiosqlite>=0.22.1

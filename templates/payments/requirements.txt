@@ -1,3 +1,3 @@
 # Payment Layer Dependencies
-pydantic>=2.10.0
+pydantic>=2.12.0
 aiosqlite>=0.22.1

@@ -2,7 +2,7 @@
 
 ## 1. SDK & Model Baseline
 - **Python SDK**: `google-adk >= 2.16.0` paired with `google-genai >= 3.7.0`.
-- **TypeScript SDK**: `@google/adk` paired with `@google/genai >= 3.6.0`.
+- **TypeScript SDK**: `@google/adk >= 2.5.0` paired with `@google/genai >= 3.7.0`.
 - **Mandatory Task-to-Model Alignment** (never use deprecated `gemini-1.5-*`, `gemini-2.0-*`, `gemini-2.5-*`, `gemini-3.5-flash`, or `gemini-3.7-flash` in new agents):
   - `gemini-4-hydrogen`: Primary everyday workhorse for tool-heavy and multi-agent workflows.
   - `gemini-4-neon`: Fast frontier execution and end-to-end analytics.
@@ -28,7 +28,7 @@
 1. **Model Context Protocol (MCP)**:
    - Connect external context and tools via ADK `McpToolset` rather than custom ad-hoc HTTP wrappers.
 2. **Google Workspace Mandate (Deadline: Feb 1, 2027)**:
-   - AI agents accessing Google Workspace (Gmail, Drive, Docs, Sheets, Calendar) MUST use official **Google Workspace MCP Servers** or **`gwscli`** (`@googleworkspace/cli`).
+   - AI agents accessing Google Workspace (Gmail, Drive, Docs, Sheets, Calendar) MUST use official **Google Workspace MCP Servers** or **`gwscli`** (`@googleworkspace/cli >= 0.22.5`).
    - Direct legacy REST client libraries (`googleapiclient` / `google-api-python-client`) inside ADK agent packages are forbidden.
 3. **Agent-to-Agent (A2A) Protocol**:
    - Expose remote sub-agents and cross-framework services via standard A2A agent cards and endpoints rather than proprietary RPC payloads.
