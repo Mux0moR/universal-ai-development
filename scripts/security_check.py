@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -61,6 +62,7 @@ IGNORE_DIRS = {
     "build",
     ".venv",
     "venv",
+    ".adk",
 }
 
 SELF_PATH = Path(__file__).resolve()
@@ -161,22 +163,39 @@ def scan_file(path: Path) -> list[str]:
     return violations
 
 
+def discover_files_to_scan(
+    root: Path = ROOT,
+    explicit_files: list[str] | None = None,
+) -> list[Path]:
+    """Resolve files to scan, honoring .gitignore when scanning a Git repository."""
+    if explicit_files:
+        candidates = [Path(f).resolve() for f in explicit_files]
+    else:
+        git_result = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            capture_output=True,
+            check=False,
+        )
+        if git_result.returncode == 0:
+            raw_entries = [
+                entry.decode("utf-8", errors="surrogateescape")
+                for entry in git_result.stdout.split(b"\x00")
+                if entry
+            ]
+            candidates = [(root / rel_path).resolve() for rel_path in raw_entries]
+        else:
+            candidates = list(root.rglob("*"))
+
+    return [p for p in candidates if p.is_file() and not is_ignored(p)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Scan codebase for security violations and secrets.")
     parser.add_argument("files", nargs="*", help="Optional specific files to scan")
     parser.add_argument("--sql", action="store_true", help="Focus on SQL migration checks")
     args = parser.parse_args()
 
-    files_to_scan: list[Path] = []
-    if args.files:
-        for f in args.files:
-            p = Path(f).resolve()
-            if p.is_file() and not is_ignored(p):
-                files_to_scan.append(p)
-    else:
-        for p in ROOT.rglob("*"):
-            if p.is_file() and not is_ignored(p):
-                files_to_scan.append(p)
+    files_to_scan = discover_files_to_scan(ROOT, args.files or None)
 
     all_violations: list[str] = []
     for file_path in files_to_scan:
