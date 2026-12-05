@@ -8,6 +8,11 @@ as defined in [standards/VERSIONING.md](standards/VERSIONING.md).
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-05
+
+### Fixed
+- **security**: honor .gitignore during full repository scan via git ls-files
+
 ## [1.7.0] - 2026-12-04
 
 ### Added
